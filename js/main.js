@@ -6,14 +6,29 @@
 
   if (header) {
     const headerBar = header.querySelector(".header-bar");
+    const headerFull = header.querySelector(".header-full");
     const compactTrigger = document.getElementById("compactTrigger");
     const collapseBtn = document.getElementById("collapseBtn");
     const menuBtn = document.getElementById("menuBtn");
     const menuClose = document.getElementById("menuClose");
 
+    // Kontrol yang sedang tak terlihat tidak boleh ikut urutan Tab.
+    const syncFocusable = () => {
+      const compact = header.classList.contains("is-compact");
+      const open = header.classList.contains("is-open");
+      if (headerFull) headerFull.inert = compact && !open;
+      if (compactTrigger) compactTrigger.inert = !compact || open;
+    };
+
+    const focusFirstVisible = (candidates) => {
+      const target = candidates.find((el) => el && !el.inert && el.getClientRects().length > 0);
+      if (target) target.focus();
+    };
+
     const setExpanded = (open) => {
       header.classList.toggle("is-open", open);
       if (compactTrigger) compactTrigger.setAttribute("aria-expanded", String(open));
+      syncFocusable();
     };
 
     const setMenu = (open) => {
@@ -25,8 +40,8 @@
       if (open) {
         if (menuClose) menuClose.focus();
       } else {
-        const trigger = header.classList.contains("is-compact") && compactTrigger ? compactTrigger : menuBtn;
-        if (trigger) trigger.focus();
+        const compact = header.classList.contains("is-compact");
+        focusFirstVisible([compact && compactTrigger, menuBtn, compactTrigger, headerFull && headerFull.querySelector(".brand")]);
       }
     };
 
@@ -36,14 +51,22 @@
       if (window.scrollY <= SCROLL_THRESHOLD) {
         header.classList.remove("is-compact", "is-scrolled");
       }
-      if (returnFocus && compactTrigger) compactTrigger.focus();
+      syncFocusable();
+      if (returnFocus) {
+        focusFirstVisible([compactTrigger, menuBtn, headerFull && headerFull.querySelector(".brand")]);
+      }
     };
 
     const updateHeader = () => {
       const scrolled = window.scrollY > SCROLL_THRESHOLD;
+      const hadFocusInFull = !!headerFull && headerFull.contains(document.activeElement);
       collapseHeader(scrolled && header.contains(document.activeElement));
       header.classList.toggle("is-scrolled", scrolled);
       header.classList.toggle("is-compact", scrolled);
+      syncFocusable();
+      if (scrolled && hadFocusInFull && !header.classList.contains("is-open") && compactTrigger) {
+        compactTrigger.focus({ preventScroll: true });
+      }
     };
 
     window.addEventListener("scroll", updateHeader, { passive: true });

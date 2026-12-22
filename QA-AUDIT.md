@@ -5,6 +5,7 @@
 - **Cakupan:** seluruh repo — `index.html`, `simulasi.html`, `panduan.html`, `faq.html`, `tentang.html`, `css/style.css`, `js/main.js`, `js/simulasi.js`, `README.md`, `PRD.md`
 - **Cara uji:** Chrome 158 headless (CDP) di lebar 360/768/1280/1440px, inspeksi kode manual, hitung kontras WCAG
 - **Asumsi beban:** satu pengguna di browser masing-masing (situs statis, tanpa backend). Tidak ada isu konkurensi/data bersama.
+- **Status:** seluruh 10 temuan di bawah **sudah diperbaiki** di branch `4gunnn-QA`.
 
 ## Ringkasan temuan
 

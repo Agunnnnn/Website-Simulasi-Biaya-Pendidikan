@@ -17,8 +17,8 @@
   const formatPercent = (value) => shortFormatter.format(value);
   const formatShort = (value) => {
     const n = Math.round(value);
-    if (n >= 1e9) return `Rp${shortFormatter.format(n / 1e9)} M`;
-    if (n >= 1e6) return `Rp${shortFormatter.format(n / 1e6)} jt`;
+    if (n >= 999950000) return `Rp${shortFormatter.format(n / 1e9)} M`;
+    if (n >= 999950) return `Rp${shortFormatter.format(n / 1e6)} jt`;
     if (n >= 1e3) return `Rp${shortFormatter.format(n / 1e3)} rb`;
     return formatRupiah(n);
   };
@@ -99,6 +99,17 @@
     summary.focus();
   };
 
+  const syncSummary = () => {
+    if (!summary || !summaryList || summary.hidden) return;
+    const messages = Array.from(form.querySelectorAll(".field-error:not([hidden])")).map((el) => el.textContent);
+    summaryList.replaceChildren(...messages.map((message) => {
+      const li = document.createElement("li");
+      li.textContent = message;
+      return li;
+    }));
+    if (!messages.length) summary.hidden = true;
+  };
+
   const readNumber = (input, label) => {
     const raw = input ? input.value.trim() : "";
     if (raw === "") return { error: `${label} wajib diisi.` };
@@ -159,6 +170,10 @@
         errors[rule.key] = rule.message;
         return;
       }
+      if (rule.key === "kenaikan" && Math.abs(value * 10 - Math.round(value * 10)) > 1e-9) {
+        errors[rule.key] = "Kenaikan biaya maksimal 1 angka desimal (contoh: 7,5).";
+        return;
+      }
       data[rule.key] = value;
     });
 
@@ -209,7 +224,7 @@
     );
 
     resultTotal.textContent = formatRupiah(calc.totalBiaya);
-    resultPct.textContent = calc.totalKenaikan > 0
+    resultPct.textContent = data.kenaikan > 0
       ? `Naik ${growthFormatter.format(calc.persenKenaikan)}% dari biaya dasar`
       : "Tanpa kenaikan biaya";
     resultPendaftaran.textContent = formatRupiah(data.pendaftaran);
@@ -293,6 +308,9 @@
         typeof entry.id === "string" &&
         typeof entry.nama === "string" &&
         entry.inputs &&
+        typeof entry.inputs === "object" &&
+        Number.isFinite(entry.inputs.durasi) &&
+        Number.isFinite(entry.inputs.kenaikan) &&
         Number.isFinite(entry.totalBiaya)
       ));
     } catch (error) {
@@ -401,13 +419,16 @@
 
   form.addEventListener("input", (event) => {
     const name = event.target && event.target.name;
-    if (name) setFieldError(name, "");
+    if (!name) return;
+    setFieldError(name, "");
+    syncSummary();
   });
 
   form.addEventListener("change", (event) => {
     if (event.target && event.target.name === "jenjang") {
       updateSppLabel();
       setFieldError("jenjang", "");
+      syncSummary();
     }
   });
 

@@ -201,7 +201,8 @@ Contoh (untuk pengujian):
 | `--muted` | `#5D6878` | Teks penjelas (kontras ≥ 4.5:1) |
 | `--line` / `--line-strong` | `#E6E2D8` / `#D8D3C6` | Border tipis & pemisah |
 | `--navy` / `--navy-dark` | `#1E3A8A` / `#162C66` | CTA header, aksen data, panel total |
-| `--amber` / `--amber-soft` | `#D97706` / `#FDF0DC` | Aksen hangat (badge, grafik highlight, tag seksi) |
+| `--amber` / `--amber-soft` | `#D97706` / `#FDF0DC` | Aksen hangat non-teks (bar grafik, titik, ikon) |
+| `--amber-ink` | `#9A5B05` | Teks aksen hangat di latar terang (tag seksi, kenaikan tahunan, nomor menu) agar kontras ≥ 4.5:1 |
 | `--success` | `#047857` | Indikator valid/positif |
 | `--shadow-sm/md/lg` | sesuai preview | Elevasi kartu & pill |
 | `--radius` | `24px` | Radius kartu (pill = `999px`) |

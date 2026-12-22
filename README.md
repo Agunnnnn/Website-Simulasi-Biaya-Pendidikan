@@ -1,0 +1,64 @@
+# EduBiaya — Simulasi Biaya Pendidikan
+
+Website statis untuk memperkirakan total biaya pendidikan sekolah maupun kuliah, lengkap dengan proyeksi kenaikan biaya per tahun. Dibuat untuk tugas mata kuliah **Pemrograman Web Dasar**.
+
+## Fitur
+
+- Simulasi biaya untuk jenjang **Sekolah** (SPP) dan **Kuliah** (UKT)
+- Input nama, biaya pendaftaran, SPP/UKT, biaya semester lainnya, durasi 1–8 tahun, dan kenaikan biaya 0–100% per tahun
+- Validasi input dengan pesan error per field dan ringkasan error
+- Ringkasan hasil: total biaya pendidikan, total biaya semester, total kenaikan, dan rata-rata per semester
+- Rincian biaya per tahun dan grafik batang tanpa library
+- Cetak hasil (`window.print`) dengan tampilan khusus cetak
+- Riwayat simulasi di `localStorage` (maksimal 10 entri, bisa dihapus satu per satu atau semua)
+- Navbar floating pill yang mengecil menjadi bulatan ikon saat halaman digulir, serta menu sheet di mobile
+- Font self-host (Bricolage Grotesque & Plus Jakarta Sans), tanpa CDN
+
+## Halaman
+
+| File | Isi |
+|---|---|
+| `index.html` | Beranda |
+| `simulasi.html` | Form, hasil, dan riwayat simulasi |
+| `panduan.html` | Langkah penggunaan, istilah, rumus, dan contoh |
+| `faq.html` | Pertanyaan umum (accordion) |
+| `tentang.html` | Tentang website, disclaimer, dan info tugas |
+
+## Struktur
+
+```text
+.
+├── index.html
+├── simulasi.html
+├── panduan.html
+├── faq.html
+├── tentang.html
+├── css/style.css
+├── js/main.js
+├── js/simulasi.js
+├── assets/fonts/
+└── README.md
+```
+
+## Cara menjalankan
+
+Tidak perlu server atau proses build. Buka langsung `index.html` di browser (bisa offline).
+
+## Rumus perhitungan
+
+- `biaya dasar = SPP/UKT + biaya semester lainnya`
+- `biaya semester tahun ke-t = round(biaya dasar × (1 + kenaikan)^(t - 1))`
+- `subtotal tahun = 2 × biaya semester tahun tersebut`
+- `total biaya pendidikan = biaya pendaftaran + jumlah semua subtotal tahun`
+
+Kenaikan mulai diterapkan pada tahun ke-2. Pembulatan dilakukan per semester agar tabel rincian konsisten dengan total.
+
+Contoh: pendaftaran Rp5.000.000, SPP Rp4.000.000, biaya semester lainnya Rp1.000.000, durasi 4 tahun, kenaikan 10% → total **Rp51.410.000**.
+
+## Teknologi
+
+HTML5, CSS3, dan JavaScript vanilla (ES6+). Tanpa framework, library, CDN, backend, maupun build tool.
+
+## Catatan
+
+Seluruh hasil simulasi adalah estimasi untuk perencanaan, bukan tagihan resmi dari institusi pendidikan. Data riwayat hanya tersimpan di browser perangkat pengguna.

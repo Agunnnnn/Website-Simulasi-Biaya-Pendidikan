@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduBiaya — simulasi biaya pendidikan untuk sekolah dan kuliah, lengkap dengan proyeksi kenaikan biaya per tahun, rincian, grafik, dan cetak hasil.">
+  <title>EduBiaya — Simulasi Biaya Pendidikan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap">
+      <div class="header-bar">
+        <div class="header-full" id="primaryNav">
+          <a class="brand" href="index.html" aria-label="EduBiaya — beranda">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 3.2 17 6.5 10 9.8 3 6.5 10 3.2Z" fill="#fff"/>
+                <path d="M5.2 9.4v3.7c0 .5.3 1 .8 1.2 1.1.6 2.5 1 4 1s2.9-.4 4-1c.5-.2.8-.7.8-1.2V9.4L10 11.7 5.2 9.4Z" fill="#fff" opacity=".78"/>
+                <circle cx="16" cy="13.4" r="2.2" fill="#f5a524"/>
+              </svg>
+            </span>
+            <span class="brand-name">EduBiaya<small>Simulasi biaya pendidikan</small></span>
+          </a>
+
+          <nav class="nav-pill" aria-label="Navigasi utama">
+            <a href="index.html" aria-current="page">Beranda</a>
+            <a href="simulasi.html">Simulasi</a>
+            <a href="panduan.html">Panduan</a>
+            <a href="faq.html">FAQ</a>
+            <a href="tentang.html">Tentang</a>
+          </nav>
+
+          <div class="header-right">
+            <a class="header-cta" href="simulasi.html">
+              Mulai Hitung
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="collapse-btn" id="collapseBtn" type="button" aria-label="Kecilkan navigasi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+            </button>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="compact-trigger" id="compactTrigger" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primaryNav">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 3.2 17 6.5 10 9.8 3 6.5 10 3.2Z" fill="#fff"/>
+            <path d="M5.2 9.4v3.7c0 .5.3 1 .8 1.2 1.1.6 2.5 1 4 1s2.9-.4 4-1c.5-.2.8-.7.8-1.2V9.4L10 11.7 5.2 9.4Z" fill="#fff" opacity=".78"/>
+            <circle cx="16" cy="13.4" r="2.2" fill="#f5a524"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 3.2 17 6.5 10 9.8 3 6.5 10 3.2Z" fill="#fff"/>
+            <path d="M5.2 9.4v3.7c0 .5.3 1 .8 1.2 1.1.6 2.5 1 4 1s2.9-.4 4-1c.5-.2.8-.7.8-1.2V9.4L10 11.7 5.2 9.4Z" fill="#fff" opacity=".78"/>
+            <circle cx="16" cy="13.4" r="2.2" fill="#f5a524"/>
+          </svg>
+        </span>
+        <span class="brand-name">EduBiaya</span>
+      </span>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Tutup menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-links" aria-label="Navigasi mobile">
+      <a href="index.html" aria-current="page"><span>01</span>Beranda</a>
+      <a href="simulasi.html"><span>02</span>Simulasi</a>
+      <a href="panduan.html"><span>03</span>Panduan</a>
+      <a href="faq.html"><span>04</span>FAQ</a>
+      <a href="tentang.html"><span>05</span>Tentang</a>
+    </nav>
+    <a class="btn btn-primary" href="simulasi.html">
+      Mulai Hitung
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><i></i>Simulasi biaya pendidikan</span>
+          <h1>Hitung total biaya sekolah &amp; kuliah, <mark>tanpa kejutan</mark> di tengah jalan.</h1>
+          <p class="lead">Perkirakan biaya pendaftaran, SPP/UKT, biaya semester, hingga kenaikan tiap tahun. Lengkap dengan rincian dan grafik yang mudah dibaca.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="simulasi.html">
+              Mulai Simulasi
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="panduan.html">Lihat Panduan</a>
+          </div>
+          <ul class="hero-meta">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Gratis &amp; tanpa daftar</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Riwayat tersimpan di perangkat</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Bisa dicetak</li>
+          </ul>
+        </div>
+
+        <div class="result-stack" aria-hidden="true">
+          <span class="float-badge b1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+            Kenaikan 10% / tahun
+          </span>
+          <div class="result-card">
+            <div class="result-card-top">
+              <span>Estimasi biaya kuliah</span>
+              <span class="chip">4 tahun</span>
+            </div>
+            <div class="total-panel">
+              <span>Total biaya pendidikan</span>
+              <strong>Rp51,41 jt</strong>
+              <small>sudah termasuk kenaikan bertahap</small>
+            </div>
+            <div class="bars">
+              <div class="bar-col"><div class="bar bar-52"></div><b>Rp10 jt</b></div>
+              <div class="bar-col"><div class="bar bar-62"></div><b>Rp11 jt</b></div>
+              <div class="bar-col"><div class="bar bar-74"></div><b>Rp12,1 jt</b></div>
+              <div class="bar-col"><div class="bar is-accent bar-88"></div><b>Rp13,3 jt</b></div>
+            </div>
+          </div>
+          <span class="float-badge b2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            Rincian per semester
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-tag">Yang bisa dilakukan</span>
+          <h2>Satu tempat untuk semua hitungan biaya pendidikan.</h2>
+          <p>Sekolah atau kuliah, biaya naik tiap tahun atau tetap — semuanya dihitung transparan.</p>
+        </div>
+        <div class="bento">
+          <article class="bento-card">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5L12 14 2 9.5Z"/><path d="M6 11.6V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.4"/><path d="M22 9.5V15"/></svg>
+            </span>
+            <h3>Sekolah &amp; kuliah</h3>
+            <p>Label biaya otomatis menyesuaikan: SPP untuk sekolah, UKT untuk kuliah.</p>
+            <span class="chip">SPP / UKT</span>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
+            </span>
+            <h3>Proyeksi kenaikan</h3>
+            <p>Masukkan persentase kenaikan per tahun dan lihat totalnya sampai lulus.</p>
+          </article>
+
+          <article class="bento-card is-dark">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 17h8v3H8z"/><path d="M8 12h8"/></svg>
+            </span>
+            <h3>Rincian, grafik, cetak</h3>
+            <p>Simpan riwayat di perangkat dan cetak hasil untuk diskusi keluarga.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-flush" id="cara-kerja">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-tag">Tiga langkah</span>
+          <h2>Dari angka ke gambaran biaya dalam semenit.</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>Isi data pendidikan</h3>
+            <p>Masukkan nama, jenjang, biaya pendaftaran, SPP/UKT, dan biaya semester lainnya.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>Atur durasi &amp; kenaikan</h3>
+            <p>Pilih durasi studi 1–8 tahun dan persentase kenaikan biaya per tahun.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>Hitung &amp; simpan</h3>
+            <p>Klik Hitung, lihat rincian dan grafiknya, lalu cetak atau simpan riwayat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-flush">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Mulai hitung biaya pendidikanmu.</h2>
+            <p>Tidak perlu daftar. Hasil bisa langsung dicetak dan riwayatnya tersimpan di perangkatmu.</p>
+          </div>
+          <a class="btn" href="simulasi.html">
+            Buka Simulasi
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 EduBiaya — Simulasi Biaya Pendidikan. Hasil simulasi bersifat estimasi, bukan tagihan resmi.</span>
+      <nav aria-label="Navigasi footer">
+        <a href="index.html">Beranda</a>
+        <a href="simulasi.html">Simulasi</a>
+        <a href="panduan.html">Panduan</a>
+        <a href="faq.html">FAQ</a>
+        <a href="tentang.html">Tentang</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

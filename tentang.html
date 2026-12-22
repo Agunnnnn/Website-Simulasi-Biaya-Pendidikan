@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tentang EduBiaya — website simulasi biaya pendidikan untuk tugas Pemrograman Web Dasar, dibuat dengan HTML5, CSS3, dan JavaScript murni.">
+  <title>Tentang — EduBiaya</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap">
+      <div class="header-bar">
+        <div class="header-full" id="primaryNav">
+          <a class="brand" href="index.html" aria-label="EduBiaya — beranda">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 3.2 17 6.5 10 9.8 3 6.5 10 3.2Z" fill="#fff"/>
+                <path d="M5.2 9.4v3.7c0 .5.3 1 .8 1.2 1.1.6 2.5 1 4 1s2.9-.4 4-1c.5-.2.8-.7.8-1.2V9.4L10 11.7 5.2 9.4Z" fill="#fff" opacity=".78"/>
+                <circle cx="16" cy="13.4" r="2.2" fill="#f5a524"/>
+              </svg>
+            </span>
+            <span class="brand-name">EduBiaya<small>Simulasi biaya pendidikan</small></span>
+          </a>
+
+          <nav class="nav-pill" aria-label="Navigasi utama">
+            <a href="index.html">Beranda</a>
+            <a href="simulasi.html">Simulasi</a>
+            <a href="panduan.html">Panduan</a>
+            <a href="faq.html">FAQ</a>
+            <a href="tentang.html" aria-current="page">Tentang</a>
+          </nav>
+
+          <div class="header-right">
+            <a class="header-cta" href="simulasi.html">
+              Mulai Hitung
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="collapse-btn" id="collapseBtn" type="button" aria-label="Kecilkan navigasi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+            </button>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="compact-trigger" id="compactTrigger" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primaryNav">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 3.2 17 6.5 10 9.8 3 6.5 10 3.2Z" fill="#fff"/>
+            <path d="M5.2 9.4v3.7c0 .5.3 1 .8 1.2 1.1.6 2.5 1 4 1s2.9-.4 4-1c.5-.2.8-.7.8-1.2V9.4L10 11.7 5.2 9.4Z" fill="#fff" opacity=".78"/>
+            <circle cx="16" cy="13.4" r="2.2" fill="#f5a524"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 3.2 17 6.5 10 9.8 3 6.5 10 3.2Z" fill="#fff"/>
+            <path d="M5.2 9.4v3.7c0 .5.3 1 .8 1.2 1.1.6 2.5 1 4 1s2.9-.4 4-1c.5-.2.8-.7.8-1.2V9.4L10 11.7 5.2 9.4Z" fill="#fff" opacity=".78"/>
+            <circle cx="16" cy="13.4" r="2.2" fill="#f5a524"/>
+          </svg>
+        </span>
+        <span class="brand-name">EduBiaya</span>
+      </span>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Tutup menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-links" aria-label="Navigasi mobile">
+      <a href="index.html"><span>01</span>Beranda</a>
+      <a href="simulasi.html"><span>02</span>Simulasi</a>
+      <a href="panduan.html"><span>03</span>Panduan</a>
+      <a href="faq.html"><span>04</span>FAQ</a>
+      <a href="tentang.html" aria-current="page"><span>05</span>Tentang</a>
+    </nav>
+    <a class="btn btn-primary" href="simulasi.html">
+      Mulai Hitung
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow"><i></i>Tentang</span>
+        <h1>Tentang EduBiaya.</h1>
+        <p>Website simulasi biaya pendidikan yang membantu siswa, mahasiswa, dan orang tua memperkirakan total biaya sekolah atau kuliah sejak awal.</p>
+      </div>
+    </section>
+
+    <section class="section section-first">
+      <div class="wrap">
+        <div class="about-grid">
+          <article class="about-card">
+            <h2>Apa itu EduBiaya?</h2>
+            <p>EduBiaya menghitung estimasi total biaya pendidikan berdasarkan biaya pendaftaran, SPP/UKT, biaya semester lainnya, durasi studi, dan persentase kenaikan biaya per tahun. Hasil ditampilkan otomatis lengkap dengan rincian per tahun dan grafik batang.</p>
+            <p>Website dibuat sebagai proyek mata kuliah Pemrograman Web Dasar menggunakan HTML5, CSS3, dan JavaScript murni — tanpa framework, library, CDN, atau server backend.</p>
+            <ul class="check-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Simulasi biaya untuk jenjang sekolah (SPP) dan kuliah (UKT)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Proyeksi kenaikan biaya bertahap per tahun hingga lulus</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Validasi input, rincian tabel, dan grafik batang tanpa library</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Riwayat simulasi di perangkat &amp; cetak hasil</li>
+            </ul>
+            <div class="disclaimer">
+              <strong>Disclaimer</strong>
+              Seluruh angka yang dihasilkan adalah estimasi untuk perencanaan. Hasil bukan tagihan resmi dan dapat berbeda dengan ketentuan biaya dari institusi pendidikan.
+            </div>
+          </article>
+
+          <aside class="about-card">
+            <h3>Informasi proyek</h3>
+            <ul class="info-list">
+              <li><span>Mata kuliah</span><strong>Pemrograman Web Dasar</strong></li>
+              <li><span>Dosen pengampu</span><strong>Selli Mariko, S.Si., M.Pd.</strong></li>
+              <li><span>Teknologi</span><strong>HTML5, CSS3, JavaScript (vanilla)</strong></li>
+              <li><span>Jenis proyek</span><strong>Website Simulasi Biaya Pendidikan (tema 3)</strong></li>
+              <li><span>Penyimpanan data</span><strong>localStorage browser — tanpa server</strong></li>
+              <li><span>Font</span><strong>Bricolage Grotesque &amp; Plus Jakarta Sans (self-host, lisensi OFL)</strong></li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="simulasi.html">
+                Mulai Simulasi
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="panduan.html">Baca Panduan</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 EduBiaya — Simulasi Biaya Pendidikan. Hasil simulasi bersifat estimasi, bukan tagihan resmi.</span>
+      <nav aria-label="Navigasi footer">
+        <a href="index.html">Beranda</a>
+        <a href="simulasi.html">Simulasi</a>
+        <a href="panduan.html">Panduan</a>
+        <a href="faq.html">FAQ</a>
+        <a href="tentang.html">Tentang</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

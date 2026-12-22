@@ -41,9 +41,9 @@
 
     const updateHeader = () => {
       const scrolled = window.scrollY > SCROLL_THRESHOLD;
+      collapseHeader(scrolled && header.contains(document.activeElement));
       header.classList.toggle("is-scrolled", scrolled);
       header.classList.toggle("is-compact", scrolled);
-      if (!scrolled) setExpanded(false);
     };
 
     window.addEventListener("scroll", updateHeader, { passive: true });

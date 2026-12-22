@@ -220,7 +220,7 @@ Dilarang: gradien ungu/pink ala AI, glassmorphism berlebihan, shadow berat.
 
 - **Di atas halaman (scrollY ≤ 110px):** pill mengambang di tengah atas, lebar **maks. 740px** (± setengah lebar layar desktop) dan tinggi **54px**. Isi: brand (logo mark SVG + nama + tagline), menu 5 link dalam sub-pill (item aktif berlatar `--ink`), dan CTA "Mulai Hitung". Posisi `fixed`.
 - **Saat scroll > 110px:** pill mengecil mulus (transisi ±340ms) menjadi **bulatan gelap 44×44px berisi icon brand saja** di tengah atas. `aria-label="Buka navigasi"`.
-- **Klik bulatan (desktop > 820px):** pill melebar kembali menampilkan seluruh navigasi + tombol chevron untuk mengecilkan. Tertutup otomatis saat: klik chevron, klik di luar pill, tekan Escape, memilih link, atau scroll kembali ke atas.
+- **Klik bulatan (desktop > 820px):** pill melebar kembali menampilkan seluruh navigasi + tombol chevron untuk mengecilkan. Tertutup otomatis saat: klik chevron, klik di luar pill, tekan Escape, memilih link, halaman digulir lagi (kembali menjadi bulatan logo), atau scroll kembali ke atas.
 - **Mobile (≤ 820px):** tombol menu bulat di sisi kanan pill; saat compact, klik bulatan membuka **menu sheet layar penuh** berisi link bernomor besar (01–05) + CTA. Tutup via tombol X / Escape / pilih link.
 - Aksesibilitas: `aria-expanded`, `aria-controls`, fokus dikelola saat buka/tutup, target sentuh minimal 44px, `prefers-reduced-motion` mematikan transisi.
 
@@ -271,7 +271,7 @@ Dilarang: gradien ungu/pink ala AI, glassmorphism berlebihan, shadow berat.
 11. Riwayat tersimpan di `localStorage`, maksimal 10, dapat dihapus satu per satu dan bersihkan semua; tetap ada setelah halaman di-refresh.
 12. Tampilan rapi dan dapat digunakan pada lebar 360px, 768px, dan 1280px tanpa overflow horizontal yang tidak disengaja.
 13. Tidak ada library/framework/CDN eksternal — website berfungsi penuh secara offline.
-14. Navbar floating pill berfungsi sesuai 8.3: penuh di atas halaman, mengecil jadi bulatan icon saat scroll > 110px, melebar saat diklik, dapat dikecilkan lagi (chevron / klik luar / Escape / pilih link), dan di mobile membuka menu sheet layar penuh.
+14. Navbar floating pill berfungsi sesuai 8.3: penuh di atas halaman, mengecil jadi bulatan icon saat scroll > 110px, melebar saat diklik, dapat dikecilkan lagi (chevron / klik luar / Escape / pilih link / scroll lagi), dan di mobile membuka menu sheet layar penuh.
 15. Font Bricolage Grotesque & Plus Jakarta Sans dimuat dari `assets/fonts/*.woff2` (tanpa request ke Google Fonts).
 16. Palet dan token warna mengikuti 8.1 — tanpa gradien ungu/pink.
 

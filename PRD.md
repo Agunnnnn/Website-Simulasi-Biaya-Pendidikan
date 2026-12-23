@@ -66,7 +66,7 @@ JOKI-02/
 │   └── style.css       # Seluruh styling + aturan @media print
 ├── js/
 │   ├── theme.js        # Terapkan tema tersimpan/preferensi sistem sebelum render
-│   ├── main.js         # Navbar compact + menu mobile + toggle tema + accordion FAQ
+│   ├── main.js         # Navbar compact + bottom tab bar mobile + toggle tema + skeleton halaman + accordion FAQ
 │   └── simulasi.js     # Validasi, perhitungan, grafik, riwayat, cetak
 └── assets/
     └── fonts/
@@ -221,11 +221,11 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 
 ### 8.3 Navbar mengambang & dial tema (fitur khas)
 
-- **Di atas halaman (scrollY ≤ 110px):** bar mengambang di tengah atas, lebar **maks. 800px**, tinggi **56px**, sudut 14px. Isi: brand (logo mark SVG + nama + tagline), menu 5 link (item aktif berlatar `--ink`), **dial tema 44×44px** (di kanan, sebelum CTA di desktop / sebelum tombol menu di mobile), dan CTA "Mulai Hitung". Posisi `fixed`.
-- **Saat scroll > 110px:** bar mengecil mulus menjadi **kapsul gelap 92×44px berisi dua tombol**: ikon brand (`aria-label="Buka navigasi"`) dan dial tema. Tema tetap dapat diganti kapan pun tanpa tombol mengambang di luar navbar.
+- **Di atas halaman (scrollY ≤ 110px):** bar mengambang di tengah atas, lebar **maks. 800px**, tinggi **56px**, sudut 14px. Isi: brand (logo mark SVG + nama + tagline), menu 5 link (item aktif berlatar `--ink`), **dial tema 44×44px** (di kanan, sebelum CTA di desktop / di ujung kanan bar di mobile), dan CTA "Mulai Hitung". Posisi `fixed`.
+- **Saat scroll > 110px:** bar mengecil mulus menjadi **kapsul gelap 92×44px berisi dua tombol**: ikon brand (`aria-label="Buka navigasi"` di desktop, `"Kembali ke atas"` di mobile) dan dial tema. Tema tetap dapat diganti kapan pun tanpa tombol mengambang di luar navbar.
 - **Klik tombol brand (desktop > 820px):** bar melebar kembali menampilkan seluruh navigasi + dial tema + tombol chevron untuk mengecilkan. Tertutup otomatis saat: klik chevron, klik di luar bar, tekan Escape, memilih link, halaman digulir lagi (kembali ke kapsul), atau scroll kembali ke atas.
-- **Mobile (≤ 820px):** tombol menu 44px di sisi kanan bar; saat compact, tombol brand pada kapsul membuka **menu sheet layar penuh** berisi link bernomor besar (01–05) + CTA, sedangkan tombol kanan kapsul mengganti tema. Menu ditutup via tombol X / Escape / pilih link. Saat menu terbuka, region latar (skip link, header, main, footer) diberi `inert` agar tidak bisa difokus atau dibaca screen reader; menu tertutup juga di-`inert`.
-- Aksesibilitas: `aria-expanded`, `aria-controls`, fokus dikelola saat buka/tutup, target sentuh minimal 44px, `prefers-reduced-motion` mematikan transisi.
+- **Mobile (≤ 820px):** navigasi utama berupa **bottom tab bar fixed** di dasar layar berisi 5 tab ikon + label (Beranda, Simulasi, Panduan, FAQ, Tentang) dengan target sentuh ≥ 48px, `aria-label="Navigasi mobile"`, dan `aria-current="page"` pada halaman aktif; tab aktif memakai latar `--accent-soft`. Saat compact, tombol brand pada kapsul menggulir ke atas halaman dan mengembalikan navbar penuh (fokus ke brand), sedangkan tombol kanan kapsul mengganti tema. Konten diberi `padding-bottom` agar tidak tertutup tab bar.
+- Aksesibilitas: `aria-expanded`/`aria-controls` untuk navbar desktop, target sentuh minimal 44px, fokus dikelola saat buka/tutup, `prefers-reduced-motion` mematikan transisi dan animasi.
 
 ### 8.4 Komponen & layout
 
@@ -239,14 +239,15 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 
 ### 8.5 Gerak & interaksi
 
-- Durasi 150–350ms ease-out; perubahan navbar dan putaran dial tema memakai `cubic-bezier(.22, 1, .36, 1)`.
+- Durasi 150–380ms ease-out; perubahan navbar, putaran dial tema, dan transisi ganti tema memakai `cubic-bezier(.22, 1, .36, 1)`.
+- **Skeleton loading:** saat halaman pertama dimuat, overlay `page-loader` menampilkan blok skeleton shimmer (gradien bergerak 1.4 detik) sesuai tema terang/gelap lalu fade-out dan dihapus setelah `load` + ±300ms. Saat **Hitung Biaya** valid, area hasil menampilkan skeleton shimmer ±420ms, lalu konten hasil fade-in (`result-reveal`) dan grafik batang tumbuh. Skeleton diberi `aria-hidden="true"`; ringkasan hasil tetap `aria-live="polite"`.
 - Umpan balik hover berupa perubahan warna/border dan tekan tombol `scale(.98)`; tidak ada lift kartu. Fokus keyboard selalu terlihat.
 - `@media (prefers-reduced-motion: reduce)` menonaktifkan transisi/animasi.
 
 ### 8.6 Responsif
 
-- Mobile-first; breakpoint utama **820px** (nav mobile), **980px** (hero & grid hasil), dan **680px** (form, langkah, tabel).
-- Form 1 kolom di mobile, 2 kolom di desktop. Tabel rincian dapat digulir horizontal di layar sempit. Di mobile, dial tema duduk di navbar sebelum tombol menu dan ikut masuk ke kapsul compact.
+- Mobile-first; breakpoint utama **820px** (bottom tab bar & compact mobile), **980px** (hero & grid hasil), dan **680px** (form, langkah, tabel).
+- Form 1 kolom di mobile, 2 kolom di desktop. Tabel rincian dapat digulir horizontal di layar sempit. Di mobile, dial tema duduk di kanan navbar dan ikut masuk ke kapsul compact; bottom tab bar memberi ruang aman (`env(safe-area-inset-bottom)`) dan disembunyikan saat mencetak.
 - Diuji pada lebar 360px, 390px, 768px, dan 1440px di kedua tema tanpa overflow horizontal yang tidak disengaja.
 
 ### 8.7 Aksesibilitas
@@ -254,16 +255,17 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 - Struktur semantik: `header`, `nav`, `main`, `section`, `footer`; heading berurutan.
 - Semua input punya `<label for>`; error terhubung via `aria-describedby`; invalid memakai `aria-invalid="true"`.
 - Area hasil memakai `aria-live="polite"`; error utama `role="alert"`.
-- Accordion FAQ dan menu mobile dapat dioperasikan keyboard (Enter/Space/Escape), dengan `aria-expanded`. Saat menu mobile terbuka, konten di belakang overlay (`skip-link`, `header`, `main`, `footer`) di-`inert` dan focus trap tetap aktif.
-- Toggle tema memakai `role="switch"`, `aria-checked`, dan `aria-label`; dapat dioperasikan dengan Enter/Space. Menu mobile menutupi header termasuk toggle tema (`z-index` 80 vs 50).
-- Tombol brand pada kapsul compact menyesuaikan konteks: di desktop `aria-controls="primaryNav"` / label "Buka navigasi", di mobile `aria-controls="mobileMenu"` / label "Buka menu", dengan `aria-expanded` mengikuti state yang dikontrol.
+- Accordion FAQ dapat dioperasikan keyboard (Enter/Space), dengan `aria-expanded`. Bottom tab bar adalah `<nav aria-label="Navigasi mobile">` berisi tautan biasa yang dapat difokus, dengan `aria-current="page"` pada tab aktif.
+- Toggle tema memakai `role="switch"`, `aria-checked`, dan `aria-label`; dapat dioperasikan dengan Enter/Space. Bottom tab bar memakai `z-index` 60 di atas konten; overlay skeleton (`page-loader`) `aria-hidden="true"` dan `pointer-events: none`.
+- Tombol brand pada kapsul compact menyesuaikan konteks: di desktop `aria-controls="primaryNav"` / label "Buka navigasi" dengan `aria-expanded`, di mobile tanpa `aria-controls`/`aria-expanded` dan label "Kembali ke atas".
 - Fokus keyboard terlihat jelas; state fokus tidak tertutup navbar fixed.
 
 ### 8.8 Tema terang / gelap
 
 - `js/theme.js` dimuat sinkron di `<head>` agar tema tersimpan atau preferensi sistem (`prefers-color-scheme`) diterapkan sebelum render tanpa kilatan.
 - Pilihan pengguna disimpan di `localStorage` dengan kunci `edubiaya:tema` (`light` / `dark`); jika penyimpanan diblokir, tema tetap berganti untuk sesi berjalan dan pilihan manual itu tidak ditimpa perubahan preferensi sistem.
-- Toggle berupa dial putar di navbar (kanan, sebelum CTA/menu) dan versi kembarnya di kapsul compact; keduanya disinkronkan. Panah dial berputar 180° dan ikon matahari/bulan berganti.
+- Toggle berupa dial putar di navbar (kanan, sebelum CTA) dan versi kembarnya di kapsul compact; keduanya disinkronkan. Panah dial berputar 180° dan ikon matahari/bulan berganti.
+- Saat tema diganti, kelas sementara `theme-switching` (±420ms) mengaktifkan transisi warna latar/teks/border/ikon agar pergantian terang ↔ gelap mulus; `prefers-reduced-motion` melewati animasi ini.
 - Saat mencetak, token dipaksa ke palet terang dan seluruh chrome (navbar, toggle, footer, form, riwayat) disembunyikan.
 
 ---
@@ -283,10 +285,11 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 11. Riwayat tersimpan di `localStorage`, maksimal 10, dapat dihapus satu per satu dan bersihkan semua; tetap ada setelah halaman di-refresh.
 12. Tampilan rapi dan dapat digunakan pada lebar 360px, 768px, dan 1280px tanpa overflow horizontal yang tidak disengaja.
 13. Tidak ada library/framework/CDN eksternal — website berfungsi penuh secara offline.
-14. Navbar mengambang berfungsi sesuai 8.3: penuh di atas halaman, mengecil jadi kapsul 92×44px berisi tombol brand dan dial tema saat scroll > 110px, melebar saat tombol brand diklik, dapat dikecilkan lagi (chevron / klik luar / Escape / pilih link / scroll lagi), dan di mobile tombol brand membuka menu sheet layar penuh sementara dial tema tetap berfungsi.
+14. Navbar mengambang berfungsi sesuai 8.3: penuh di atas halaman, mengecil jadi kapsul 92×44px berisi tombol brand dan dial tema saat scroll > 110px, melebar saat tombol brand diklik di desktop, dapat dikecilkan lagi (chevron / klik luar / Escape / pilih link / scroll lagi), dan di mobile tombol brand menggulir ke atas sementara dial tema tetap berfungsi; navigasi mobile berupa bottom tab bar fixed 5 tab.
 15. Font Bricolage Grotesque & Plus Jakarta Sans dimuat dari `assets/fonts/*.woff2` (tanpa request ke Google Fonts).
 16. Palet dan token warna mengikuti 8.1 — tanpa gradient hue, glow, atau blob.
 17. Toggle Siang/Malam berfungsi di kelima halaman, mengikuti preferensi sistem bila belum dipilih, tersimpan setelah refresh, dan hasil cetak tetap terang di kedua tema.
+18. Skeleton shimmer tampil saat halaman dimuat (terang & gelap, lalu fade-out) dan saat Hitung Biaya sebelum hasil fade-in; animasi ganti tema berjalan dan dimatikan pada `prefers-reduced-motion`.
 
 ---
 

@@ -13,6 +13,15 @@
     const menuBtn = document.getElementById("menuBtn");
     const menuClose = document.getElementById("menuClose");
 
+    const syncCompactA11y = () => {
+      if (!compactTrigger) return;
+      const mobile = !desktopQuery.matches;
+      const menuOpen = !!(menu && menu.classList.contains("is-open"));
+      compactTrigger.setAttribute("aria-controls", mobile ? "mobileMenu" : "primaryNav");
+      compactTrigger.setAttribute("aria-label", mobile ? "Buka menu" : "Buka navigasi");
+      compactTrigger.setAttribute("aria-expanded", String(mobile ? menuOpen : header.classList.contains("is-open")));
+    };
+
     // Kontrol yang sedang tak terlihat tidak boleh ikut urutan Tab.
     const syncFocusable = () => {
       const compact = header.classList.contains("is-compact");
@@ -20,6 +29,7 @@
       if (headerFull) headerFull.inert = compact && !open;
       if (compactTrigger) compactTrigger.inert = !compact || open;
       if (compactTheme) compactTheme.inert = !compact || open;
+      syncCompactA11y();
     };
 
     const focusFirstVisible = (candidates) => {
@@ -29,7 +39,6 @@
 
     const setExpanded = (open) => {
       header.classList.toggle("is-open", open);
-      if (compactTrigger) compactTrigger.setAttribute("aria-expanded", String(open));
       syncFocusable();
     };
 
@@ -38,6 +47,7 @@
       menu.classList.toggle("is-open", open);
       menu.setAttribute("aria-hidden", String(!open));
       if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+      syncCompactA11y();
       document.body.classList.toggle("no-scroll", open);
       if (open) {
         if (menuClose) menuClose.focus();
@@ -128,6 +138,7 @@
     desktopQuery.addEventListener("change", () => {
       collapseHeader();
       if (desktopQuery.matches && menu && menu.classList.contains("is-open")) setMenu(false);
+      syncCompactA11y();
     });
 
     document.addEventListener("keydown", (event) => {
@@ -145,6 +156,7 @@
   const root = document.documentElement;
   const themeToggles = document.querySelectorAll("[data-theme-toggle]");
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  let themeChosen = false;
 
   const readSavedTheme = () => {
     try {
@@ -169,6 +181,7 @@
   themeToggles.forEach((toggle) => {
     toggle.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
+      themeChosen = true;
       try {
         localStorage.setItem(THEME_KEY, next);
       } catch (error) {
@@ -179,7 +192,7 @@
   });
 
   darkQuery.addEventListener("change", (event) => {
-    if (readSavedTheme()) return;
+    if (themeChosen || readSavedTheme()) return;
     applyTheme(event.matches ? "dark" : "light");
   });
 

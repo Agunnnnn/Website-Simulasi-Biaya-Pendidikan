@@ -255,12 +255,13 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 - Area hasil memakai `aria-live="polite"`; error utama `role="alert"`.
 - Accordion FAQ dan menu mobile dapat dioperasikan keyboard (Enter/Space/Escape), dengan `aria-expanded`.
 - Toggle tema memakai `role="switch"`, `aria-checked`, dan `aria-label`; dapat dioperasikan dengan Enter/Space. Menu mobile menutupi header termasuk toggle tema (`z-index` 80 vs 50).
+- Tombol brand pada kapsul compact menyesuaikan konteks: di desktop `aria-controls="primaryNav"` / label "Buka navigasi", di mobile `aria-controls="mobileMenu"` / label "Buka menu", dengan `aria-expanded` mengikuti state yang dikontrol.
 - Fokus keyboard terlihat jelas; state fokus tidak tertutup navbar fixed.
 
 ### 8.8 Tema terang / gelap
 
 - `js/theme.js` dimuat sinkron di `<head>` agar tema tersimpan atau preferensi sistem (`prefers-color-scheme`) diterapkan sebelum render tanpa kilatan.
-- Pilihan pengguna disimpan di `localStorage` dengan kunci `edubiaya:tema` (`light` / `dark`); jika penyimpanan diblokir, tema tetap berganti untuk sesi berjalan.
+- Pilihan pengguna disimpan di `localStorage` dengan kunci `edubiaya:tema` (`light` / `dark`); jika penyimpanan diblokir, tema tetap berganti untuk sesi berjalan dan pilihan manual itu tidak ditimpa perubahan preferensi sistem.
 - Toggle berupa dial putar di navbar (kanan, sebelum CTA/menu) dan versi kembarnya di kapsul compact; keduanya disinkronkan. Panah dial berputar 180° dan ikon matahari/bulan berganti.
 - Saat mencetak, token dipaksa ke palet terang dan seluruh chrome (navbar, toggle, footer, form, riwayat) disembunyikan.
 

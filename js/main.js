@@ -74,6 +74,13 @@
 
     const updateHeader = () => {
       const scrolled = window.scrollY > SCROLL_THRESHOLD;
+      // Mobile memakai header ramping yang ikut tergulir; kapsul compact khusus desktop.
+      if (!desktopQuery.matches) {
+        header.classList.remove("is-compact", "is-open");
+        header.classList.toggle("is-scrolled", scrolled);
+        syncFocusable();
+        return;
+      }
       const hadFocusInFull = !!headerFull && headerFull.contains(document.activeElement);
       collapseHeader(scrolled && header.contains(document.activeElement));
       header.classList.toggle("is-scrolled", scrolled);
@@ -119,6 +126,7 @@
 
     desktopQuery.addEventListener("change", () => {
       collapseHeader();
+      updateHeader();
       syncCompactA11y();
     });
 

@@ -6,6 +6,7 @@
 
   // Skeleton layar penuh saat halaman pertama dimuat.
   const pageLoader = document.getElementById("pageLoader");
+  const loaderMarkup = pageLoader ? pageLoader.outerHTML : "";
   if (pageLoader) {
     if (reduceMotion.matches) {
       pageLoader.remove();
@@ -244,6 +245,54 @@
     animateThemeChange();
     applyTheme(event.matches ? "dark" : "light");
   });
+
+  // Navigasi tab mobile: konten jadi skeleton, header & tab bar tetap terpasang.
+  const tabbar = document.querySelector(".mobile-tabbar");
+  if (tabbar) {
+    let navTimer;
+    const syncActiveTab = (targetPath) => {
+      tabbar.querySelectorAll("a").forEach((link) => {
+        const linkPath = new URL(link.href, window.location.href).pathname;
+        if (linkPath === targetPath) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    const showRouteSkeleton = () => {
+      if (!loaderMarkup) return;
+      const existing = document.getElementById("pageLoader");
+      if (existing) {
+        if (!existing.classList.contains("is-hidden")) return;
+        existing.remove();
+      }
+      document.body.insertAdjacentHTML("afterbegin", loaderMarkup);
+    };
+    tabbar.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest("a");
+      if (!link) return;
+      const target = new URL(link.href, window.location.href);
+      const current = new URL(window.location.href);
+      if (target.pathname === current.pathname && target.search === current.search) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        return;
+      }
+      if (reduceMotion.matches) return;
+      event.preventDefault();
+      syncActiveTab(target.pathname);
+      showRouteSkeleton();
+      window.clearTimeout(navTimer);
+      navTimer = window.setTimeout(() => {
+        window.location.href = link.href;
+      }, 70);
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      const staleLoader = document.getElementById("pageLoader");
+      if (staleLoader) staleLoader.remove();
+      syncActiveTab(window.location.pathname);
+    });
+  }
 
   // Accordion FAQ
   document.querySelectorAll(".faq-item").forEach((item) => {

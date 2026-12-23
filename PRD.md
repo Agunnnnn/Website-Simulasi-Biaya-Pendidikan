@@ -182,7 +182,7 @@ Contoh (untuk pengujian):
 - Setiap perhitungan valid otomatis disimpan; maksimal **10** entri terbaru (yang lama terhapus).
 - Satu entri berisi: `id`, `timestamp` (ISO), `nama`, `jenjang`, parameter input (`P, S, B, D, k`), `totalBiaya`, `totalKenaikan`.
 - Ditampilkan terbaru di atas: tanggal/waktu, nama, jenjang, durasi, total biaya.
-- Aksi: hapus satu entri, bersihkan semua (dengan konfirmasi).
+- Aksi: **Muat** (mengisi ulang form dengan parameter entri, memperbarui label SPP/UKT, menyembunyikan hasil lama, lalu memfokuskan field nama), hapus satu entri, bersihkan semua (dengan konfirmasi). Tombol Muat hanya tampil untuk entri dengan parameter lengkap dan valid.
 - Jika `localStorage` tidak tersedia/penuh, simpan dilewati dan tampil pesan "Riwayat tidak dapat disimpan di browser ini." tanpa menggagalkan perhitungan.
 
 ---

@@ -84,6 +84,7 @@
   const resultKenaikan = document.getElementById("resultKenaikan");
   const resultRata = document.getElementById("resultRata");
   const resultTableBody = document.getElementById("resultTableBody");
+  const resultYearCards = document.getElementById("resultYearCards");
   const resultChart = document.getElementById("resultChart");
   const printBtn = document.getElementById("printBtn");
   const printDate = document.getElementById("printDate");
@@ -319,6 +320,41 @@
       tr.append(nameCell, perSemesterCell, subtotalCell, increaseCell);
       resultTableBody.appendChild(tr);
     });
+
+    if (resultYearCards) {
+      resultYearCards.replaceChildren();
+      calc.years.forEach((year) => {
+        const card = document.createElement("li");
+        card.className = "year-card";
+        const head = document.createElement("div");
+        head.className = "year-card-head";
+        const label = document.createElement("span");
+        label.textContent = `Tahun ${year.year}`;
+        const subtotal = document.createElement("b");
+        subtotal.textContent = formatRupiah(year.subtotal);
+        head.append(label, subtotal);
+        const meta = document.createElement("dl");
+        meta.className = "year-card-meta";
+        const addRow = (term, value, cls) => {
+          const row = document.createElement("div");
+          const dt = document.createElement("dt");
+          dt.textContent = term;
+          const dd = document.createElement("dd");
+          if (cls) dd.className = cls;
+          dd.textContent = value;
+          row.append(dt, dd);
+          meta.appendChild(row);
+        };
+        addRow("Biaya / semester", formatRupiah(year.perSemester));
+        addRow(
+          "Kenaikan tahunan",
+          year.yearlyIncrease > 0 ? `+${formatRupiah(year.yearlyIncrease)}` : "—",
+          year.yearlyIncrease > 0 ? "up" : "dash"
+        );
+        card.append(head, meta);
+        resultYearCards.appendChild(card);
+      });
+    }
 
     const maxSubtotal = Math.max(...calc.years.map((y) => y.subtotal), 1);
     resultChart.replaceChildren();

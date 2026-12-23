@@ -90,7 +90,7 @@ Semua halaman berbagi header mengambang (brand + navigasi 5 halaman + dial tema 
 - **Form input** (lihat bagian 5).
 - **Hasil simulasi** (tersembunyi sebelum perhitungan, tampil setelah tombol **Hitung** ditekan):
   - Ringkasan: total biaya pendidikan, total biaya semester setelah kenaikan, total kenaikan (nominal & persen), rata-rata biaya per semester.
-  - Tabel rincian per tahun: Tahun ke-, Biaya per semester, Subtotal tahun, Kenaikan tahunan (selisih terhadap tahun sebelumnya).
+  - Tabel rincian per tahun: Tahun ke-, Biaya per semester, Subtotal tahun, Kenaikan tahunan (selisih terhadap tahun sebelumnya). Di layar ≤ 680px tabel diganti kartu per tahun (label, subtotal, biaya per semester, kenaikan) agar tidak perlu scroll horizontal.
   - Grafik batang per tahun (CSS/JS, tanpa library).
   - Tombol **Cetak Hasil** (`window.print()`) — hanya area hasil yang tercetak.
 - **Riwayat Simulasi**: daftar hasil tersimpan (maks. 10 terakhir), tombol hapus per item dan "Bersihkan Semua".
@@ -233,7 +233,7 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 - **Section:** tag seksi garis + teks amber, H2 display; daftar fitur bernomor dalam satu lembar bergaris; 3 langkah dengan nomor besar dan pemisah vertikal; pita CTA biru tua.
 - **Tombol:** radius 10px; primer gelap (`--ink`), sekunder `--surface` dengan border; ikon SVG inline.
 - **Ikon:** SVG inline gaya garis konsisten (stroke 1.8–2, `aria-hidden="true"`), tanpa emoji sebagai ikon. Logo mark: topi wisuda + koin amber dalam kotak gelap.
-- **Kartu hasil:** kartu total navy gelap dengan angka besar, kartu statistik kertas, tabel rincian (header tegas, dapat digulir horizontal di layar sempit), grafik batang per tahun (batang terakhir amber), riwayat simulasi berupa daftar kartu.
+- **Kartu hasil:** kartu total navy gelap dengan angka besar, kartu statistik kertas, tabel rincian (header tegas, dapat digulir horizontal di layar sempit; di mobile diganti kartu per tahun), grafik batang per tahun (batang terakhir amber), riwayat simulasi berupa daftar kartu. Di mobile ringkasan memakai grid statistik 2 kolom (kartu total selebar penuh) dan meta hasil menjadi grid 2 kolom dengan label kecil di atas nilai.
 - **Form:** label jelas, input radius 12px border `--line-strong`, focus ring navy, pesan error merah di bawah field, grid 2 kolom desktop / 1 kolom mobile.
 - **Footer:** border atas tipis, brand/kredit + nav link, teks muted.
 
@@ -246,9 +246,10 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 
 ### 8.6 Responsif
 
-- Mobile-first; breakpoint utama **820px** (bottom tab bar & compact mobile), **980px** (hero & grid hasil), dan **680px** (form, langkah, tabel).
-- Form 1 kolom di mobile, 2 kolom di desktop. Tabel rincian dapat digulir horizontal di layar sempit. Di mobile, dial tema duduk di kanan navbar dan ikut masuk ke kapsul compact; bottom tab bar memberi ruang aman (`env(safe-area-inset-bottom)`) dan disembunyikan saat mencetak.
-- Diuji pada lebar 360px, 390px, 768px, dan 1440px di kedua tema tanpa overflow horizontal yang tidak disengaja.
+- Mobile-first; breakpoint utama **820px** (bottom tab bar & compact mobile), **980px** (hero & grid hasil), dan **680px** (form, langkah, kartu hasil mobile).
+- Form 1 kolom di mobile, 2 kolom di desktop. Pada ≤ 680px: statistik hasil 2 kolom (total selebar penuh), meta hasil grid 2 kolom, tabel rincian disembunyikan dan diganti kartu per tahun (`#resultYearCards`, datanya dibangun dari perhitungan yang sama); grafik tetap tampil dengan label lebih rapat. Saat mencetak, tabel ditampilkan kembali dan kartu tahun disembunyikan.
+- Di mobile, dial tema duduk di ujung kanan navbar (brand di kiri) dan ikut masuk ke kapsul compact; bottom tab bar memberi ruang aman (`env(safe-area-inset-bottom)`) dan disembunyikan saat mencetak. Semua target sentuh yang terlihat (navbar, tab bar, tombol, tautan footer, skip-link, brand) minimal 44px.
+- Diuji pada lebar 320px, 360px, 390px, 768px, dan 1440px di kedua tema tanpa overflow horizontal yang tidak disengaja.
 
 ### 8.7 Aksesibilitas
 
@@ -290,6 +291,7 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 16. Palet dan token warna mengikuti 8.1 — tanpa gradient hue, glow, atau blob.
 17. Toggle Siang/Malam berfungsi di kelima halaman, mengikuti preferensi sistem bila belum dipilih, tersimpan setelah refresh, dan hasil cetak tetap terang di kedua tema.
 18. Skeleton shimmer tampil saat halaman dimuat (terang & gelap, lalu fade-out) dan saat Hitung Biaya sebelum hasil fade-in; pergantian tema memakai animasi reveal lingkaran dari tombol tema (fallback crossfade) dan dimatikan pada `prefers-reduced-motion`.
+19. Pada ≤ 680px, hasil simulasi menampilkan statistik 2 kolom, meta grid 2 kolom, dan rincian per tahun berupa kartu (tanpa scroll horizontal); saat cetak tabel rincian tampil kembali dan kartu disembunyikan; target sentuh terlihat ≥ 44px.
 
 ---
 

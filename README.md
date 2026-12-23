@@ -8,7 +8,8 @@ Website statis untuk memperkirakan total biaya pendidikan sekolah maupun kuliah,
 - Input nama, biaya pendaftaran, SPP/UKT, biaya semester lainnya (format ribuan otomatis), durasi 1–8 tahun, dan kenaikan biaya 0–100% per tahun
 - Validasi input dengan pesan error per field dan ringkasan error
 - Ringkasan hasil: total biaya pendidikan, total biaya semester, total kenaikan, dan rata-rata per semester
-- Rincian biaya per tahun dan grafik batang tanpa library
+- Rincian biaya per tahun dan grafik batang tanpa library; di mobile rincian berubah menjadi kartu per tahun dengan statistik 2 kolom
+- Target sentuh mobile ≥ 44px (navbar, bottom tab bar, tombol, tautan footer)
 - Cetak hasil (`window.print`) dengan tampilan khusus cetak
 - Riwayat simulasi di `localStorage` (maksimal 10 entri, bisa dimuat ulang ke form, dihapus satu per satu, atau dibersihkan semua)
 - Navbar mengambang yang saat halaman digulir mengecil menjadi kapsul dua tombol: logo untuk membuka navigasi (desktop) / kembali ke atas (mobile) dan dial tema; navigasi mobile berupa **bottom tab bar fixed** 5 tab yang mudah dijangkau jempol

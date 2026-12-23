@@ -4,6 +4,7 @@
 
   const STORAGE_KEY = "simulasiBiayaPendidikan:riwayat";
   const MAX_HISTORY = 10;
+  const RUPIAH_FIELDS = ["pendaftaran", "spp", "biayaSemester"];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const rupiahFormatter = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
@@ -21,6 +22,23 @@
     if (n >= 999950) return `Rp${shortFormatter.format(n / 1e6)} jt`;
     if (n >= 1e3) return `Rp${shortFormatter.format(n / 1e3)} rb`;
     return formatRupiah(n);
+  };
+  const formatRupiahInput = (raw) => {
+    const text = String(raw);
+    const negative = text.trim().startsWith("-");
+    const digits = text.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+    const formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return negative ? `-${formatted}` : formatted;
+  };
+  const countDigits = (value) => (value.match(/\d/g) || []).length;
+  const caretAfterDigits = (formatted, digitCount) => {
+    if (digitCount <= 0) return 0;
+    let seen = 0;
+    for (let i = 0; i < formatted.length; i += 1) {
+      if (formatted[i] >= "0" && formatted[i] <= "9") seen += 1;
+      if (seen === digitCount) return i + 1;
+    }
+    return formatted.length;
   };
   const formatDate = (iso) => {
     const date = new Date(iso);
@@ -122,10 +140,13 @@
     if (!messages.length) summary.hidden = true;
   };
 
-  const readNumber = (input, label) => {
+  const readNumber = (input, label, grouped = false) => {
     const raw = input ? input.value.trim() : "";
     if (raw === "") return { error: `${label} wajib diisi.` };
-    const value = Number(raw);
+    if (grouped && !/^-?\d+(\.\d{3})*$/.test(raw)) {
+      return { error: `${label} harus berupa angka yang valid.` };
+    }
+    const value = Number(grouped ? raw.replace(/\./g, "") : raw);
     if (!Number.isFinite(value)) return { error: `${label} harus berupa angka yang valid.` };
     return { value };
   };
@@ -146,15 +167,15 @@
     const sppName = data.jenjang === "kuliah" ? "UKT" : "SPP";
     const numericRules = [
       {
-        key: "pendaftaran", label: "Biaya pendaftaran", integer: true, min: 0, max: 1000000000,
+        key: "pendaftaran", label: "Biaya pendaftaran", integer: true, grouped: true, min: 0, max: 1000000000,
         message: "Biaya pendaftaran harus berupa angka bulat 0–1.000.000.000.",
       },
       {
-        key: "spp", label: sppName, integer: true, min: 1, max: 1000000000,
+        key: "spp", label: sppName, integer: true, grouped: true, min: 1, max: 1000000000,
         message: `${sppName} harus berupa angka bulat lebih dari 0 dan maksimal 1.000.000.000.`,
       },
       {
-        key: "biayaSemester", label: "Biaya semester lainnya", integer: true, min: 0, max: 1000000000,
+        key: "biayaSemester", label: "Biaya semester lainnya", integer: true, grouped: true, min: 0, max: 1000000000,
         message: "Biaya semester lainnya harus berupa angka bulat 0–1.000.000.000.",
       },
       {
@@ -168,7 +189,7 @@
     ];
 
     numericRules.forEach((rule) => {
-      const parsed = readNumber(fields[rule.key], rule.label);
+      const parsed = readNumber(fields[rule.key], rule.label, rule.grouped);
       if (parsed.error) {
         errors[rule.key] = parsed.error;
         return;
@@ -404,7 +425,9 @@
             radio.checked = radio.value === entry.jenjang;
           });
           ["pendaftaran", "spp", "biayaSemester", "durasi", "kenaikan"].forEach((key) => {
-            if (fields[key]) fields[key].value = String(entry.inputs[key]);
+            if (!fields[key]) return;
+            const value = String(entry.inputs[key]);
+            fields[key].value = RUPIAH_FIELDS.includes(key) ? formatRupiahInput(value) : value;
           });
           Object.keys(fields).forEach((name) => setFieldError(name, ""));
           if (summary) summary.hidden = true;
@@ -460,6 +483,20 @@
   form.addEventListener("input", (event) => {
     const name = event.target && event.target.name;
     if (!name) return;
+    if (RUPIAH_FIELDS.includes(name)) {
+      const input = event.target;
+      const raw = input.value;
+      const caret = input.selectionStart;
+      const digitsBefore = typeof caret === "number" ? countDigits(raw.slice(0, caret)) : null;
+      const formatted = formatRupiahInput(raw);
+      if (formatted !== raw) {
+        input.value = formatted;
+        if (typeof caret === "number" && document.activeElement === input) {
+          const position = caretAfterDigits(formatted, digitsBefore);
+          input.setSelectionRange(position, position);
+        }
+      }
+    }
     setFieldError(name, "");
     syncSummary();
   });

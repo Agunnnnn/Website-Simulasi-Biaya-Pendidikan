@@ -120,14 +120,15 @@ Semua field wajib diisi (kecuali disebutkan). Pesan error tampil di bawah field 
 |---|---|---|---|
 | Nama pengguna | `text` | Wajib, 2–50 karakter setelah trim | "Nama minimal 2 karakter." |
 | Jenjang pendidikan | `radio` (Sekolah / Kuliah) | Wajib dipilih; default Sekolah. Label field SPP/UKT berubah: "SPP per semester" (Sekolah) / "UKT per semester" (Kuliah) | — |
-| Biaya pendaftaran (Rp) | `number` / input teks numerik | Wajib, angka bulat ≥ 0, ≤ 1.000.000.000 | "Biaya pendaftaran harus berupa angka 0–1.000.000.000." |
-| SPP/UKT per semester (Rp) | `number` | Wajib, angka > 0, ≤ 1.000.000.000 | "SPP/UKT harus lebih dari 0." |
-| Biaya semester lainnya (Rp) | `number` | Wajib, angka bulat ≥ 0, ≤ 1.000.000.000 (mis. buku, praktikum, seragam) | "Biaya semester tidak boleh negatif." |
+| Biaya pendaftaran (Rp) | `text` + `inputmode="numeric"` | Wajib, angka bulat ≥ 0, ≤ 1.000.000.000; tampil terformat ribuan (`5.000.000`) | "Biaya pendaftaran harus berupa angka 0–1.000.000.000." |
+| SPP/UKT per semester (Rp) | `text` + `inputmode="numeric"` | Wajib, angka > 0, ≤ 1.000.000.000; tampil terformat ribuan | "SPP/UKT harus lebih dari 0." |
+| Biaya semester lainnya (Rp) | `text` + `inputmode="numeric"` | Wajib, angka bulat ≥ 0, ≤ 1.000.000.000 (mis. buku, praktikum, seragam); tampil terformat ribuan | "Biaya semester tidak boleh negatif." |
 | Durasi studi | `number` | Wajib, bilangan bulat 1–8 tahun (otomatis 2 semester/tahun) | "Durasi studi 1–8 tahun." |
 | Kenaikan biaya per tahun (%) | `number` | Wajib, angka 0–100, boleh desimal (mis. 7,5) | "Kenaikan biaya harus 0–100%." |
 
 Catatan input:
-- Menerima angka dengan pemisah ribuan/desimal Indonesia? **Tidak** — gunakan `type="number"` (standar browser) agar validasi dan konversi sederhana.
+- Tiga field nominal Rupiah memakai input teks `inputmode="numeric"`; karakter selain angka dibuang dan angka diformat ribuan otomatis dengan pemisah `.` (contoh `5.000.000`) sambil menjaga posisi kursor. Nilai mentah numerik tetap disimpan di riwayat/perpustakaan.
+- Pemisah ribuan diterima saat validasi (pola `-?\d+(\.\d{3})*`), lalu diubah ke angka sebelum validasi rentang dan perhitungan; nilai negatif tetap ditolak oleh aturan rentang.
 - Nilai yang dihitung harus angka valid (`Number.isFinite`), bukan `NaN`/kosong.
 - Error field hilang otomatis saat pengguna memperbaiki input (pada event `input`).
 
@@ -182,7 +183,7 @@ Contoh (untuk pengujian):
 - Setiap perhitungan valid otomatis disimpan; maksimal **10** entri terbaru (yang lama terhapus).
 - Satu entri berisi: `id`, `timestamp` (ISO), `nama`, `jenjang`, parameter input (`P, S, B, D, k`), `totalBiaya`, `totalKenaikan`.
 - Ditampilkan terbaru di atas: tanggal/waktu, nama, jenjang, durasi, total biaya.
-- Aksi: **Muat** (mengisi ulang form dengan parameter entri, memperbarui label SPP/UKT, menyembunyikan hasil lama, lalu memfokuskan field nama), hapus satu entri, bersihkan semua (dengan konfirmasi). Tombol Muat hanya tampil untuk entri dengan parameter lengkap dan valid.
+- Aksi: **Muat** (mengisi ulang form dengan parameter entri — termasuk format ribuan pada nominal Rupiah — memperbarui label SPP/UKT, menyembunyikan hasil lama, lalu memfokuskan field nama), hapus satu entri, bersihkan semua (dengan konfirmasi). Tombol Muat hanya tampil untuk entri dengan parameter lengkap dan valid.
 - Jika `localStorage` tidak tersedia/penuh, simpan dilewati dan tampil pesan "Riwayat tidak dapat disimpan di browser ini." tanpa menggagalkan perhitungan.
 
 ---

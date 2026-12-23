@@ -32,13 +32,13 @@ Website sepenuhnya statis: **hanya HTML5, CSS3, dan JavaScript vanilla**, dengan
 - Hasil otomatis: ringkasan angka, rincian per tahun, grafik batang visual.
 - Cetak (print) hasil simulasi.
 - Riwayat simulasi di `localStorage`.
-- Desain responsif (mobile, tablet, desktop) dan aksesibilitas dasar.
+- Desain responsif (mobile, tablet, desktop), tema terang/gelap, dan aksesibilitas dasar.
 
 ### Tidak Termasuk (Out of Scope)
 - Login, akun, database, backend, API.
 - Framework/library/CSS eksternal (Bootstrap, Tailwind, Chart.js, jQuery, dll.).
 - Pembayaran nyata atau integrasi data resmi institusi.
-- Multi-bahasa, dark mode, PWA.
+- Multi-bahasa, PWA.
 - Export PDF/Excel (cukup cetak via browser).
 
 ---
@@ -65,7 +65,8 @@ JOKI-02/
 ├── css/
 │   └── style.css       # Seluruh styling + aturan @media print
 ├── js/
-│   ├── main.js         # Navbar floating pill + menu mobile + accordion FAQ
+│   ├── theme.js        # Terapkan tema tersimpan/preferensi sistem sebelum render
+│   ├── main.js         # Navbar compact + menu mobile + toggle tema + accordion FAQ
 │   └── simulasi.js     # Validasi, perhitungan, grafik, riwayat, cetak
 └── assets/
     └── fonts/
@@ -73,7 +74,7 @@ JOKI-02/
         └── plus-jakarta-sans-latin.woff2     # Body/UI (400–800)
 ```
 
-Semua halaman berbagi header floating pill (brand + navigasi 5 halaman + CTA) dan footer yang sama. Halaman aktif ditandai (`aria-current="page"`). Brand sementara: **EduBiaya** dengan tagline "Simulasi biaya pendidikan". `preview/desain.html` hanya referensi desain dan tidak disertakan dalam folder final.
+Semua halaman berbagi header mengambang (brand + navigasi 5 halaman + CTA), footer, dan tombol dial tema Siang/Malam yang sama. Halaman aktif ditandai (`aria-current="page"`). Brand sementara: **EduBiaya** dengan tagline "Simulasi biaya pendidikan". `preview/desain.html` hanya referensi desain dan tidak disertakan dalam folder final.
 
 ---
 
@@ -188,48 +189,48 @@ Contoh (untuk pengujian):
 
 ## 8. Desain, Responsif, & Aksesibilitas
 
-**Arah desain: "Modern Neo-Swiss"** — grid bersih dan rapi ala Swiss, dengan detail modern yang tidak terasa seperti template umum. Referensi visual saat perancangan: `preview/desain.html` (tidak disertakan dalam folder final).
+**Arah desain: "Buku catatan biaya pendidikan"** — hangat, terukur, dan tenang seperti lembar estimasi di atas kertas. Permukaan kertas krem, tinta gelap, aksen amber hemat, panel total biru tua, garis tipis, dan angka tabular. Detail khas: dial tema putar "Siang / Malam" di pojok kanan bawah.
 
 ### 8.1 Token warna (CSS custom properties)
 
-| Token | Nilai | Pemakaian |
-|---|---|---|
-| `--paper` | `#F7F6F2` | Latar halaman (off-white hangat) |
-| `--surface` | `#FFFFFF` | Kartu & panel |
-| `--ink` | `#101828` | Teks utama, tombol primer, kartu gelap |
-| `--ink-2` | `#1D2939` | Teks sekunder kuat |
-| `--muted` | `#5D6878` | Teks penjelas (kontras ≥ 4.5:1) |
-| `--line` / `--line-strong` | `#E6E2D8` / `#D8D3C6` | Border tipis & pemisah |
-| `--navy` / `--navy-dark` | `#1E3A8A` / `#162C66` | CTA header, aksen data, panel total |
-| `--amber` / `--amber-soft` | `#D97706` / `#FDF0DC` | Aksen hangat non-teks (bar grafik, titik, ikon) |
-| `--amber-ink` | `#9A5B05` | Teks aksen hangat di latar terang (tag seksi, kenaikan tahunan, nomor menu) agar kontras ≥ 4.5:1 |
-| `--success` | `#047857` | Indikator valid/positif |
-| `--shadow-sm/md/lg` | sesuai preview | Elevasi kartu & pill |
-| `--radius` | `24px` | Radius kartu (pill = `999px`) |
+| Token | Terang | Gelap | Pemakaian |
+|---|---|---|---|
+| `--paper` | `#F6F3EC` | `#12110F` | Latar halaman |
+| `--surface` / `--surface-raised` | `#FFFDF8` / `#ECE7DB` | `#191815` / `#23211D` | Kartu, panel, bidang terangkat |
+| `--ink` / `--ink-2` | `#1C1B18` / `#37332D` | `#F0EBE1` / `#D4CBBD` | Teks utama & sekunder |
+| `--muted` | `#6B6357` | `#A3998A` | Teks penjelas (kontras ≥ 4.5:1) |
+| `--line` / `--line-strong` | `#E3DDD0` / `#C9C2B3` | `#2C2924` / `#3D3831` | Border tipis & pemisah |
+| `--panel-deep` / `--on-deep` | `#1C2B45` / `#F6F3EC` | `#1E304E` / `#F4F0E8` | Panel total & pita CTA |
+| `--on-deep-muted` / `--on-deep-accent` | `#B7C3D9` / `#F0C674` | `#B8C5DE` / `#F0C674` | Teks sekunder & aksen di panel gelap |
+| `--accent` / `--accent-ink` | `#C47A12` / `#8A5305` | `#E0A43A` / `#F1C877` | Bar terakhir, garis aksen, teks aksen |
+| `--accent-soft` / `--accent-line` | `#F6EAD5` / `#E4C99A` | `rgba(224,164,58,.14)` / `rgba(224,164,58,.3)` | Notice & disclaimer |
+| `--focus` | `#1E3A8A` | `#9BB8F0` | Cincin fokus keyboard |
+| `--success` / `--danger` | `#177A56` / `#B42318` | `#5CC99A` / `#FF8A80` | Status valid / error |
+| `--radius` / `--radius-sm` | `16px` / `12px` | — | Radius kartu & kontrol |
 
-Dilarang: gradien ungu/pink ala AI, glassmorphism berlebihan, shadow berat.
+Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema. Dilarang: gradient hue, glow, blob dekoratif, glassmorphism, shadow berat.
 
 ### 8.2 Tipografi
 
-- **Heading/display:** Bricolage Grotesque (weight 600–700, letter-spacing rapat −0.02 s/d −0.035em).
+- **Heading/display:** Bricolage Grotesque (weight 500–600, letter-spacing rapat −0.02 s/d −0.035em).
 - **Body/UI:** Plus Jakarta Sans (400–600, line-height 1.6).
 - Keduanya **self-host** dari `assets/fonts/*.woff2` via `@font-face` (`font-display: swap`) — tanpa Google Fonts CDN.
 - Angka finansial memakai `font-variant-numeric: tabular-nums`.
 - Fallback: `system-ui, sans-serif`.
 
-### 8.3 Navbar floating pill (fitur khas)
+### 8.3 Navbar mengambang & dial tema (fitur khas)
 
-- **Di atas halaman (scrollY ≤ 110px):** pill mengambang di tengah atas, lebar **maks. 740px** (± setengah lebar layar desktop) dan tinggi **54px**. Isi: brand (logo mark SVG + nama + tagline), menu 5 link dalam sub-pill (item aktif berlatar `--ink`), dan CTA "Mulai Hitung". Posisi `fixed`.
-- **Saat scroll > 110px:** pill mengecil mulus (transisi ±340ms) menjadi **bulatan gelap 44×44px berisi icon brand saja** di tengah atas. `aria-label="Buka navigasi"`.
-- **Klik bulatan (desktop > 820px):** pill melebar kembali menampilkan seluruh navigasi + tombol chevron untuk mengecilkan. Tertutup otomatis saat: klik chevron, klik di luar pill, tekan Escape, memilih link, halaman digulir lagi (kembali menjadi bulatan logo), atau scroll kembali ke atas.
+- **Di atas halaman (scrollY ≤ 110px):** bar mengambang di tengah atas, lebar **maks. 800px**, tinggi **56px**, sudut 14px. Isi: brand (logo mark SVG + nama + tagline), menu 5 link (item aktif berlatar `--ink`), dan CTA "Mulai Hitung". Posisi `fixed`.
+- **Saat scroll > 110px:** bar mengecil mulus menjadi **bulatan gelap 44×44px berisi ikon brand saja** di tengah atas. `aria-label="Buka navigasi"`.
+- **Klik bulatan (desktop > 820px):** bar melebar kembali menampilkan seluruh navigasi + tombol chevron untuk mengecilkan. Tertutup otomatis saat: klik chevron, klik di luar pill, tekan Escape, memilih link, halaman digulir lagi (kembali menjadi bulatan logo), atau scroll kembali ke atas.
 - **Mobile (≤ 820px):** tombol menu bulat di sisi kanan pill; saat compact, klik bulatan membuka **menu sheet layar penuh** berisi link bernomor besar (01–05) + CTA. Tutup via tombol X / Escape / pilih link.
 - Aksesibilitas: `aria-expanded`, `aria-controls`, fokus dikelola saat buka/tutup, target sentuh minimal 44px, `prefers-reduced-motion` mematikan transisi.
 
 ### 8.4 Komponen & layout
 
-- **Hero asimetris:** label eyebrow berpill dengan titik amber, H1 besar dengan stabilo amber (bukan gradient text), paragraf lead, 2 tombol pill, baris meta dengan ikon centang; kanan: kartu hasil mengambang (panel total navy gelap + grafik batang mini) dengan 2 badge float.
-- **Section:** tag seksi garis + teks amber, H2 display, grid bento 3 kartu (satu kartu gelap `--ink` untuk aksen), radius 24px, border hairline 1px, hover lift halus.
-- **Tombol:** pill; primer gelap (`--ink`, hover `--navy`), sekunder putih dengan border; ikon SVG inline.
+- **Hero asimetris:** label eyebrow bergaris, H1 besar dengan garis bawah amber (bukan gradient text), paragraf lead, 2 tombol, baris meta dengan ikon centang; kanan: lembar estimasi bertumpuk berisi panel total biru tua, grafik batang 4 tahun berlabel nilai/tahun, dan rincian biaya.
+- **Section:** tag seksi garis + teks amber, H2 display; daftar fitur bernomor dalam satu lembar bergaris; 3 langkah dengan nomor besar dan pemisah vertikal; pita CTA biru tua.
+- **Tombol:** radius 10px; primer gelap (`--ink`), sekunder `--surface` dengan border; ikon SVG inline.
 - **Ikon:** SVG inline gaya garis konsisten (stroke 1.8–2, `aria-hidden="true"`), tanpa emoji sebagai ikon. Logo mark: topi wisuda + koin amber dalam kotak gelap.
 - **Kartu hasil:** kartu total navy gelap dengan angka besar, kartu statistik kertas, tabel rincian (header tegas, dapat digulir horizontal di layar sempit), grafik batang per tahun (batang terakhir amber), riwayat simulasi berupa daftar kartu.
 - **Form:** label jelas, input radius 12px border `--line-strong`, focus ring navy, pesan error merah di bawah field, grid 2 kolom desktop / 1 kolom mobile.
@@ -237,15 +238,15 @@ Dilarang: gradien ungu/pink ala AI, glassmorphism berlebihan, shadow berat.
 
 ### 8.5 Gerak & interaksi
 
-- Durasi 150–250ms ease-out; navbar morph 340ms `cubic-bezier(.22, 1, .36, 1)`.
-- Hover lift tombol/kartu maksimal 1–3px; fokus keyboard selalu terlihat.
+- Durasi 150–350ms ease-out; perubahan navbar dan putaran dial tema memakai `cubic-bezier(.22, 1, .36, 1)`.
+- Umpan balik hover berupa perubahan warna/border dan tekan tombol `scale(.98)`; tidak ada lift kartu. Fokus keyboard selalu terlihat.
 - `@media (prefers-reduced-motion: reduce)` menonaktifkan transisi/animasi.
 
 ### 8.6 Responsif
 
-- Mobile-first; breakpoint utama **820px** (nav mobile) dan **980px/620px** (grid hero, bento, form, tabel).
-- Form 1 kolom di mobile, 2 kolom di desktop. Tabel rincian dapat digulir horizontal di layar sempit.
-- Diuji pada lebar 360px, 768px, 1024px, 1440px tanpa overflow horizontal yang tidak disengaja.
+- Mobile-first; breakpoint utama **820px** (nav mobile), **980px** (hero & grid hasil), dan **680px** (form, langkah, tabel).
+- Form 1 kolom di mobile, 2 kolom di desktop. Tabel rincian dapat digulir horizontal di layar sempit. Tombol tema menyusut menjadi dial bulat 52px di mobile.
+- Diuji pada lebar 360px, 390px, 768px, dan 1440px di kedua tema tanpa overflow horizontal yang tidak disengaja.
 
 ### 8.7 Aksesibilitas
 
@@ -253,14 +254,22 @@ Dilarang: gradien ungu/pink ala AI, glassmorphism berlebihan, shadow berat.
 - Semua input punya `<label for>`; error terhubung via `aria-describedby`; invalid memakai `aria-invalid="true"`.
 - Area hasil memakai `aria-live="polite"`; error utama `role="alert"`.
 - Accordion FAQ dan menu mobile dapat dioperasikan keyboard (Enter/Space/Escape), dengan `aria-expanded`.
+- Toggle tema memakai `role="switch"`, `aria-checked`, dan `aria-label`; dapat dioperasikan dengan Enter/Space. Menu mobile berada di atas tombol tema (`z-index`).
 - Fokus keyboard terlihat jelas; state fokus tidak tertutup navbar fixed.
+
+### 8.8 Tema terang / gelap
+
+- `js/theme.js` dimuat sinkron di `<head>` agar tema tersimpan atau preferensi sistem (`prefers-color-scheme`) diterapkan sebelum render tanpa kilatan.
+- Pilihan pengguna disimpan di `localStorage` dengan kunci `edubiaya:tema` (`light` / `dark`); jika penyimpanan diblokir, tema tetap berganti untuk sesi berjalan.
+- Toggle berupa dial putar di pojok kanan bawah dengan teks "Siang" / "Malam"; panah dial berputar 180° dan ikon matahari/bulan berganti.
+- Saat mencetak, token dipaksa ke palet terang dan seluruh chrome (navbar, toggle, footer, form, riwayat) disembunyikan.
 
 ---
 
 ## 9. Kriteria Penerimaan (Acceptance Criteria)
 
 1. Kelima halaman ada, saling terhubung lewat navigasi, dan menandai halaman aktif.
-2. CSS dan JS berasal dari file eksternal (`css/style.css`, `js/simulasi.js`, `js/main.js`) — tidak ada `<style>` atau `<script>` inline berisi logika.
+2. CSS dan JS berasal dari file eksternal (`css/style.css`, `js/theme.js`, `js/main.js`, `js/simulasi.js`) — tidak ada `<style>` atau `<script>` inline berisi logika.
 3. Website berjalan dengan membuka `index.html` langsung di browser tanpa server.
 4. Form memiliki minimal: nama, jenjang, biaya pendaftaran, SPP/UKT, biaya semester, durasi, dan kenaikan biaya per tahun.
 5. Input tidak valid (kosong, negatif, huruf, di luar batas) menampilkan pesan error dan tidak menghasilkan perhitungan.
@@ -274,7 +283,8 @@ Dilarang: gradien ungu/pink ala AI, glassmorphism berlebihan, shadow berat.
 13. Tidak ada library/framework/CDN eksternal — website berfungsi penuh secara offline.
 14. Navbar floating pill berfungsi sesuai 8.3: penuh di atas halaman, mengecil jadi bulatan icon saat scroll > 110px, melebar saat diklik, dapat dikecilkan lagi (chevron / klik luar / Escape / pilih link / scroll lagi), dan di mobile membuka menu sheet layar penuh.
 15. Font Bricolage Grotesque & Plus Jakarta Sans dimuat dari `assets/fonts/*.woff2` (tanpa request ke Google Fonts).
-16. Palet dan token warna mengikuti 8.1 — tanpa gradien ungu/pink.
+16. Palet dan token warna mengikuti 8.1 — tanpa gradient hue, glow, atau blob.
+17. Toggle Siang/Malam berfungsi di kelima halaman, mengikuti preferensi sistem bila belum dipilih, tersimpan setelah refresh, dan hasil cetak tetap terang di kedua tema.
 
 ---
 

@@ -11,7 +11,8 @@ Website statis untuk memperkirakan total biaya pendidikan sekolah maupun kuliah,
 - Rincian biaya per tahun dan grafik batang tanpa library
 - Cetak hasil (`window.print`) dengan tampilan khusus cetak
 - Riwayat simulasi di `localStorage` (maksimal 10 entri, bisa dihapus satu per satu atau semua)
-- Navbar floating pill yang mengecil menjadi bulatan ikon saat halaman digulir, kembali mengecil saat halaman digulir lagi setelah dibuka, serta menu sheet di mobile
+- Navbar mengambang yang mengecil menjadi bulatan ikon saat halaman digulir, dapat dibuka kembali, serta menu sheet di mobile
+- Toggle tema **Siang / Malam** berupa dial putar di pojok kanan bawah; mengikuti preferensi sistem dan tersimpan di `localStorage`
 - Font self-host (Bricolage Grotesque & Plus Jakarta Sans), tanpa CDN
 
 ## Halaman
@@ -34,6 +35,7 @@ Website statis untuk memperkirakan total biaya pendidikan sekolah maupun kuliah,
 ├── faq.html
 ├── tentang.html
 ├── css/style.css
+├── js/theme.js
 ├── js/main.js
 ├── js/simulasi.js
 ├── assets/fonts/

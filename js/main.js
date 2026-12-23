@@ -138,6 +138,51 @@
     });
   }
 
+  // Tema terang / gelap
+  const THEME_KEY = "edubiaya:tema";
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeLabel");
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const readSavedTheme = () => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved === "dark" || saved === "light" ? saved : null;
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const applyTheme = (theme) => {
+    const dark = theme === "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-checked", String(dark));
+      themeToggle.title = dark ? "Ganti ke mode terang" : "Ganti ke mode gelap";
+    }
+    if (themeLabel) themeLabel.textContent = dark ? "Malam" : "Siang";
+  };
+
+  applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (error) {
+        // Tetap ganti tema untuk sesi ini meski penyimpanan diblokir.
+      }
+      applyTheme(next);
+    });
+  }
+
+  darkQuery.addEventListener("change", (event) => {
+    if (readSavedTheme()) return;
+    applyTheme(event.matches ? "dark" : "light");
+  });
+
   // Accordion FAQ
   document.querySelectorAll(".faq-item").forEach((item) => {
     const toggle = item.querySelector(".faq-toggle");

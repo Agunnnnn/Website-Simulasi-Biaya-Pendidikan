@@ -8,6 +8,7 @@
     const headerBar = header.querySelector(".header-bar");
     const headerFull = header.querySelector(".header-full");
     const compactTrigger = document.getElementById("compactTrigger");
+    const compactTheme = document.getElementById("themeToggleCompact");
     const collapseBtn = document.getElementById("collapseBtn");
     const menuBtn = document.getElementById("menuBtn");
     const menuClose = document.getElementById("menuClose");
@@ -18,6 +19,7 @@
       const open = header.classList.contains("is-open");
       if (headerFull) headerFull.inert = compact && !open;
       if (compactTrigger) compactTrigger.inert = !compact || open;
+      if (compactTheme) compactTheme.inert = !compact || open;
     };
 
     const focusFirstVisible = (candidates) => {
@@ -141,8 +143,7 @@
   // Tema terang / gelap
   const THEME_KEY = "edubiaya:tema";
   const root = document.documentElement;
-  const themeToggle = document.getElementById("themeToggle");
-  const themeLabel = document.getElementById("themeLabel");
+  const themeToggles = document.querySelectorAll("[data-theme-toggle]");
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
   const readSavedTheme = () => {
@@ -157,17 +158,16 @@
   const applyTheme = (theme) => {
     const dark = theme === "dark";
     root.dataset.theme = dark ? "dark" : "light";
-    if (themeToggle) {
-      themeToggle.setAttribute("aria-checked", String(dark));
-      themeToggle.title = dark ? "Ganti ke mode terang" : "Ganti ke mode gelap";
-    }
-    if (themeLabel) themeLabel.textContent = dark ? "Malam" : "Siang";
+    themeToggles.forEach((toggle) => {
+      toggle.setAttribute("aria-checked", String(dark));
+      toggle.title = dark ? "Ganti ke mode terang" : "Ganti ke mode gelap";
+    });
   };
 
   applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
 
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
+  themeToggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       try {
         localStorage.setItem(THEME_KEY, next);
@@ -176,7 +176,7 @@
       }
       applyTheme(next);
     });
-  }
+  });
 
   darkQuery.addEventListener("change", (event) => {
     if (readSavedTheme()) return;

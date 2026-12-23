@@ -265,7 +265,7 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 - `js/theme.js` dimuat sinkron di `<head>` agar tema tersimpan atau preferensi sistem (`prefers-color-scheme`) diterapkan sebelum render tanpa kilatan.
 - Pilihan pengguna disimpan di `localStorage` dengan kunci `edubiaya:tema` (`light` / `dark`); jika penyimpanan diblokir, tema tetap berganti untuk sesi berjalan dan pilihan manual itu tidak ditimpa perubahan preferensi sistem.
 - Toggle berupa dial putar di navbar (kanan, sebelum CTA) dan versi kembarnya di kapsul compact; keduanya disinkronkan. Panah dial berputar 180° dan ikon matahari/bulan berganti.
-- Saat tema diganti, kelas sementara `theme-switching` (±420ms) mengaktifkan transisi warna latar/teks/border/ikon agar pergantian terang ↔ gelap mulus; `prefers-reduced-motion` melewati animasi ini.
+- Saat tema diganti, View Transitions API (`document.startViewTransition`) menampilkan tema baru lewat **lingkaran yang melebar dari tombol tema** (±560ms, animasi `clip-path` pada `::view-transition-new(root)`). Bila API tidak tersedia atau pengguna menekan lagi saat transisi berjalan, fallback crossfade warna memakai kelas sementara `theme-switching` (±420ms). `prefers-reduced-motion` mengganti tema tanpa animasi.
 - Saat mencetak, token dipaksa ke palet terang dan seluruh chrome (navbar, toggle, footer, form, riwayat) disembunyikan.
 
 ---
@@ -289,7 +289,7 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 15. Font Bricolage Grotesque & Plus Jakarta Sans dimuat dari `assets/fonts/*.woff2` (tanpa request ke Google Fonts).
 16. Palet dan token warna mengikuti 8.1 — tanpa gradient hue, glow, atau blob.
 17. Toggle Siang/Malam berfungsi di kelima halaman, mengikuti preferensi sistem bila belum dipilih, tersimpan setelah refresh, dan hasil cetak tetap terang di kedua tema.
-18. Skeleton shimmer tampil saat halaman dimuat (terang & gelap, lalu fade-out) dan saat Hitung Biaya sebelum hasil fade-in; animasi ganti tema berjalan dan dimatikan pada `prefers-reduced-motion`.
+18. Skeleton shimmer tampil saat halaman dimuat (terang & gelap, lalu fade-out) dan saat Hitung Biaya sebelum hasil fade-in; pergantian tema memakai animasi reveal lingkaran dari tombol tema (fallback crossfade) dan dimatikan pada `prefers-reduced-motion`.
 
 ---
 

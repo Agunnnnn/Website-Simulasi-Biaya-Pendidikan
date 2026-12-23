@@ -167,17 +167,66 @@
 
   applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
 
+  let activeViewTransition = null;
+  let requestedTheme = null;
+
+  const switchTheme = (next, toggle) => {
+    const fallback = () => {
+      animateThemeChange();
+      applyTheme(next);
+    };
+    if (reduceMotion.matches || typeof document.startViewTransition !== "function") {
+      fallback();
+      return;
+    }
+    // Transisi tumpang tindih bisa menahan renderer; ganti cepat pakai crossfade.
+    if (activeViewTransition) {
+      activeViewTransition.skipTransition();
+      activeViewTransition = null;
+      fallback();
+      return;
+    }
+    try {
+      const rect = toggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const transition = document.startViewTransition(() => applyTheme(next));
+      activeViewTransition = transition;
+      const clear = () => {
+        if (activeViewTransition === transition) activeViewTransition = null;
+      };
+      transition.finished.then(clear, clear);
+      transition.ready.then(() => {
+        try {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 560, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        } catch (error) {
+          // Transisi sudah selesai/dilewati; DOM tetap memakai tema baru.
+        }
+      }).catch(() => {});
+    } catch (error) {
+      fallback();
+    }
+  };
+
   themeToggles.forEach((toggle) => {
     toggle.addEventListener("click", () => {
-      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      const current = activeViewTransition && requestedTheme ? requestedTheme : root.dataset.theme;
+      const next = current === "dark" ? "light" : "dark";
       themeChosen = true;
-      animateThemeChange();
+      requestedTheme = next;
       try {
         localStorage.setItem(THEME_KEY, next);
       } catch (error) {
         // Tetap ganti tema untuk sesi ini meski penyimpanan diblokir.
       }
-      applyTheme(next);
+      switchTheme(next, toggle);
     });
   });
 

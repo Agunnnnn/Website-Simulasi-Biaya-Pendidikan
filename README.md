@@ -5,7 +5,7 @@ Website statis untuk memperkirakan total biaya pendidikan sekolah maupun kuliah,
 ## Fitur
 
 - Simulasi biaya untuk jenjang **Sekolah** (SPP) dan **Kuliah** (UKT)
-- Input nama, biaya pendaftaran, SPP/UKT, biaya semester lainnya, durasi 1–8 tahun, dan kenaikan biaya 0–100% per tahun
+- Input nama, biaya pendaftaran, SPP/UKT, biaya semester lainnya (format ribuan otomatis), durasi 1–8 tahun, dan kenaikan biaya 0–100% per tahun
 - Validasi input dengan pesan error per field dan ringkasan error
 - Ringkasan hasil: total biaya pendidikan, total biaya semester, total kenaikan, dan rata-rata per semester
 - Rincian biaya per tahun dan grafik batang tanpa library

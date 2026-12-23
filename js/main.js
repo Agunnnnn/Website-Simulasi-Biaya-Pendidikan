@@ -201,6 +201,7 @@
       };
       transition.finished.then(clear, clear);
       transition.ready.then(() => {
+        if (activeViewTransition !== transition) return;
         try {
           root.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },

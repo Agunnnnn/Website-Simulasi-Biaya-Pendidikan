@@ -117,7 +117,10 @@
 
     document.addEventListener("click", (event) => {
       if (!header.classList.contains("is-open")) return;
-      if (headerBar && headerBar.contains(event.target)) return;
+      // Tutup header jika klik di luar: bukan di dalam headerBar dan bukan di collapseBtn
+      const isClickInsideHeader = header.contains(event.target);
+      const isClickOnToggle = collapseBtn && collapseBtn.contains(event.target);
+      if (isClickInsideHeader && !isClickOnToggle) return;
       collapseHeader();
     });
 
@@ -248,15 +251,18 @@
 
   // Navigasi tab mobile: konten jadi skeleton, header & tab bar tetap terpasang.
   const tabbar = document.querySelector(".mobile-tabbar");
+  const syncActiveTab = (targetPath) => {
+    const links = tabbar?.querySelectorAll("a");
+    if (!links) return;
+    links.forEach((link) => {
+      const linkPath = new URL(link.href, window.location.href).pathname;
+      if (linkPath === targetPath) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
   if (tabbar) {
     let navTimer;
-    const syncActiveTab = (targetPath) => {
-      tabbar.querySelectorAll("a").forEach((link) => {
-        const linkPath = new URL(link.href, window.location.href).pathname;
-        if (linkPath === targetPath) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      });
-    };
     const showRouteSkeleton = () => {
       if (!loaderMarkup) return;
       const existing = document.getElementById("pageLoader");
@@ -306,5 +312,6 @@
       panel.hidden = isOpen;
       item.classList.toggle("is-open", !isOpen);
     });
+    syncActiveTab(window.location.pathname);
   });
 })();

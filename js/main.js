@@ -1,8 +1,24 @@
 (() => {
   const header = document.getElementById("siteHeader");
-  const menu = document.getElementById("mobileMenu");
   const desktopQuery = window.matchMedia("(min-width: 821px)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const SCROLL_THRESHOLD = 110;
+
+  // Skeleton layar penuh saat halaman pertama dimuat.
+  const pageLoader = document.getElementById("pageLoader");
+  if (pageLoader) {
+    if (reduceMotion.matches) {
+      pageLoader.remove();
+    } else {
+      const hideLoader = () => {
+        pageLoader.classList.add("is-hidden");
+        window.setTimeout(() => pageLoader.remove(), 450);
+      };
+      const scheduleHide = () => window.setTimeout(hideLoader, 300);
+      if (document.readyState === "complete") scheduleHide();
+      else window.addEventListener("load", scheduleHide, { once: true });
+    }
+  }
 
   if (header) {
     const headerBar = header.querySelector(".header-bar");
@@ -10,18 +26,18 @@
     const compactTrigger = document.getElementById("compactTrigger");
     const compactTheme = document.getElementById("themeToggleCompact");
     const collapseBtn = document.getElementById("collapseBtn");
-    const menuBtn = document.getElementById("menuBtn");
-    const menuClose = document.getElementById("menuClose");
-    const pageRegions = Array.from(document.body.children).filter((el) => el !== menu);
-    if (menu) menu.inert = true;
 
     const syncCompactA11y = () => {
       if (!compactTrigger) return;
-      const mobile = !desktopQuery.matches;
-      const menuOpen = !!(menu && menu.classList.contains("is-open"));
-      compactTrigger.setAttribute("aria-controls", mobile ? "mobileMenu" : "primaryNav");
-      compactTrigger.setAttribute("aria-label", mobile ? "Buka menu" : "Buka navigasi");
-      compactTrigger.setAttribute("aria-expanded", String(mobile ? menuOpen : header.classList.contains("is-open")));
+      if (desktopQuery.matches) {
+        compactTrigger.setAttribute("aria-controls", "primaryNav");
+        compactTrigger.setAttribute("aria-label", "Buka navigasi");
+        compactTrigger.setAttribute("aria-expanded", String(header.classList.contains("is-open")));
+      } else {
+        compactTrigger.removeAttribute("aria-controls");
+        compactTrigger.setAttribute("aria-label", "Kembali ke atas");
+        compactTrigger.removeAttribute("aria-expanded");
+      }
     };
 
     // Kontrol yang sedang tak terlihat tidak boleh ikut urutan Tab.
@@ -44,23 +60,6 @@
       syncFocusable();
     };
 
-    const setMenu = (open) => {
-      if (!menu) return;
-      menu.classList.toggle("is-open", open);
-      menu.setAttribute("aria-hidden", String(!open));
-      menu.inert = !open;
-      pageRegions.forEach((el) => { el.inert = open; });
-      if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
-      syncCompactA11y();
-      document.body.classList.toggle("no-scroll", open);
-      if (open) {
-        if (menuClose) menuClose.focus();
-      } else {
-        const compact = header.classList.contains("is-compact");
-        focusFirstVisible([compact && compactTrigger, menuBtn, compactTrigger, headerFull && headerFull.querySelector(".brand")]);
-      }
-    };
-
     const collapseHeader = (returnFocus = false) => {
       if (!header.classList.contains("is-open")) return;
       setExpanded(false);
@@ -69,7 +68,7 @@
       }
       syncFocusable();
       if (returnFocus) {
-        focusFirstVisible([compactTrigger, menuBtn, headerFull && headerFull.querySelector(".brand")]);
+        focusFirstVisible([compactTrigger, headerFull && headerFull.querySelector(".brand")]);
       }
     };
 
@@ -91,7 +90,10 @@
     if (compactTrigger) {
       compactTrigger.addEventListener("click", () => {
         if (!desktopQuery.matches) {
-          setMenu(true);
+          window.scrollTo({ top: 0, behavior: "instant" });
+          updateHeader();
+          const brand = headerFull && headerFull.querySelector(".brand");
+          if (brand && !brand.inert) brand.focus({ preventScroll: true });
           return;
         }
         header.classList.add("is-scrolled", "is-compact");
@@ -115,43 +117,14 @@
       link.addEventListener("click", () => collapseHeader());
     });
 
-    if (menuBtn) menuBtn.addEventListener("click", () => setMenu(true));
-    if (menuClose) menuClose.addEventListener("click", () => setMenu(false));
-
-    if (menu) {
-      menu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => setMenu(false));
-      });
-
-      menu.addEventListener("keydown", (event) => {
-        if (event.key !== "Tab" || !menu.classList.contains("is-open")) return;
-        const focusable = Array.from(menu.querySelectorAll("a, button")).filter((el) => !el.hidden);
-        if (!focusable.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      });
-    }
-
     desktopQuery.addEventListener("change", () => {
       collapseHeader();
-      if (desktopQuery.matches && menu && menu.classList.contains("is-open")) setMenu(false);
       syncCompactA11y();
     });
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
-      if (menu && menu.classList.contains("is-open")) {
-        setMenu(false);
-      } else if (header.classList.contains("is-open")) {
-        collapseHeader(true);
-      }
+      if (header.classList.contains("is-open")) collapseHeader(true);
     });
   }
 
@@ -161,6 +134,7 @@
   const themeToggles = document.querySelectorAll("[data-theme-toggle]");
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   let themeChosen = false;
+  let themeTransitionTimer;
 
   const readSavedTheme = () => {
     try {
@@ -180,12 +154,24 @@
     });
   };
 
+  const animateThemeChange = () => {
+    if (reduceMotion.matches) return;
+    root.classList.add("theme-switching");
+    // Paksa style lama terhitung dulu agar transisi warna berjalan.
+    void root.offsetWidth;
+    window.clearTimeout(themeTransitionTimer);
+    themeTransitionTimer = window.setTimeout(() => {
+      root.classList.remove("theme-switching");
+    }, 420);
+  };
+
   applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
 
   themeToggles.forEach((toggle) => {
     toggle.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       themeChosen = true;
+      animateThemeChange();
       try {
         localStorage.setItem(THEME_KEY, next);
       } catch (error) {
@@ -197,6 +183,7 @@
 
   darkQuery.addEventListener("change", (event) => {
     if (themeChosen || readSavedTheme()) return;
+    animateThemeChange();
     applyTheme(event.matches ? "dark" : "light");
   });
 

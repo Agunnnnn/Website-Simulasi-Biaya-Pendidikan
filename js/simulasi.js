@@ -5,6 +5,7 @@
   const STORAGE_KEY = "simulasiBiayaPendidikan:riwayat";
   const MAX_HISTORY = 10;
   const RUPIAH_FIELDS = ["pendaftaran", "spp", "biayaSemester"];
+  const RESULT_LOADING_MS = 420;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const rupiahFormatter = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
@@ -72,6 +73,8 @@
   const summary = document.getElementById("errorSummary");
   const summaryList = document.getElementById("errorSummaryList");
   const resultSection = document.getElementById("hasil");
+  const resultSkeleton = document.getElementById("resultSkeleton");
+  const resultContent = document.getElementById("resultContent");
   const resultTitle = document.getElementById("resultTitle");
   const resultMeta = document.getElementById("resultMeta");
   const resultTotal = document.getElementById("resultTotal");
@@ -88,6 +91,18 @@
   const historyList = document.getElementById("historyList");
   const clearHistoryBtn = document.getElementById("clearHistoryBtn");
   const storageNotice = document.getElementById("storageNotice");
+
+  let resultTimer = null;
+  let pendingBars = [];
+
+  const hideResult = () => {
+    window.clearTimeout(resultTimer);
+    resultTimer = null;
+    pendingBars = [];
+    if (resultSection) resultSection.hidden = true;
+    if (resultSkeleton) resultSkeleton.hidden = true;
+    if (resultContent) resultContent.hidden = false;
+  };
 
   const updateSppLabel = () => {
     if (!sppLabel) return;
@@ -245,6 +260,24 @@
     return li;
   };
 
+  const revealResult = () => {
+    resultTimer = null;
+    if (resultSkeleton) resultSkeleton.hidden = true;
+    if (resultContent) resultContent.hidden = false;
+    resultSection.hidden = false;
+    resultSection.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    if (resultTitle) resultTitle.focus({ preventScroll: true });
+    const bars = pendingBars;
+    pendingBars = [];
+    if (!reduceMotion.matches) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bars.forEach(([bar, height]) => { bar.style.height = height; });
+        });
+      });
+    }
+  };
+
   const renderResult = (data, calc) => {
     resultMeta.replaceChildren(
       makeChip("Nama", data.nama),
@@ -289,6 +322,7 @@
 
     const maxSubtotal = Math.max(...calc.years.map((y) => y.subtotal), 1);
     resultChart.replaceChildren();
+    pendingBars = [];
     calc.years.forEach((year) => {
       const col = document.createElement("div");
       col.className = "chart-col";
@@ -311,12 +345,7 @@
 
       col.append(value, track, label);
       resultChart.appendChild(col);
-
-      if (!reduceMotion.matches) {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => { bar.style.height = height; });
-        });
-      }
+      pendingBars.push([bar, height]);
     });
     resultChart.setAttribute(
       "aria-label",
@@ -324,9 +353,6 @@
     );
 
     if (printDate) printDate.textContent = `Dihitung pada ${formatDate(new Date().toISOString())}`;
-    resultSection.hidden = false;
-    resultSection.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
-    if (resultTitle) resultTitle.focus({ preventScroll: true });
   };
 
   const readHistory = () => {
@@ -433,7 +459,7 @@
           if (summary) summary.hidden = true;
           if (summaryList) summaryList.replaceChildren();
           updateSppLabel();
-          resultSection.hidden = true;
+          hideResult();
           const formSection = document.getElementById("formSection") || form;
           formSection.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
           if (fields.nama) fields.nama.focus({ preventScroll: true });
@@ -472,11 +498,18 @@
     const { errors, data } = validate();
     showErrors(errors);
     if (Object.keys(errors).length) {
-      resultSection.hidden = true;
+      hideResult();
       return;
     }
     const calc = calculate(data);
+    window.clearTimeout(resultTimer);
+    resultSkeleton.hidden = false;
+    resultContent.hidden = true;
+    resultSection.hidden = false;
     renderResult(data, calc);
+    resultSection.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    if (reduceMotion.matches) revealResult();
+    else resultTimer = window.setTimeout(revealResult, RESULT_LOADING_MS);
     saveHistory(data, calc);
   });
 
@@ -516,7 +549,7 @@
       if (summary) summary.hidden = true;
       if (summaryList) summaryList.replaceChildren();
       updateSppLabel();
-      resultSection.hidden = true;
+      hideResult();
       if (fields.nama) fields.nama.focus();
     });
   }

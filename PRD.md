@@ -224,7 +224,7 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 - **Di atas halaman (scrollY ≤ 110px):** bar mengambang di tengah atas, lebar **maks. 800px**, tinggi **56px**, sudut 14px. Isi: brand (logo mark SVG + nama + tagline), menu 5 link (item aktif berlatar `--ink`), **dial tema 44×44px** (di kanan, sebelum CTA di desktop / sebelum tombol menu di mobile), dan CTA "Mulai Hitung". Posisi `fixed`.
 - **Saat scroll > 110px:** bar mengecil mulus menjadi **kapsul gelap 92×44px berisi dua tombol**: ikon brand (`aria-label="Buka navigasi"`) dan dial tema. Tema tetap dapat diganti kapan pun tanpa tombol mengambang di luar navbar.
 - **Klik tombol brand (desktop > 820px):** bar melebar kembali menampilkan seluruh navigasi + dial tema + tombol chevron untuk mengecilkan. Tertutup otomatis saat: klik chevron, klik di luar bar, tekan Escape, memilih link, halaman digulir lagi (kembali ke kapsul), atau scroll kembali ke atas.
-- **Mobile (≤ 820px):** tombol menu 44px di sisi kanan bar; saat compact, tombol brand pada kapsul membuka **menu sheet layar penuh** berisi link bernomor besar (01–05) + CTA, sedangkan tombol kanan kapsul mengganti tema. Menu ditutup via tombol X / Escape / pilih link.
+- **Mobile (≤ 820px):** tombol menu 44px di sisi kanan bar; saat compact, tombol brand pada kapsul membuka **menu sheet layar penuh** berisi link bernomor besar (01–05) + CTA, sedangkan tombol kanan kapsul mengganti tema. Menu ditutup via tombol X / Escape / pilih link. Saat menu terbuka, region latar (skip link, header, main, footer) diberi `inert` agar tidak bisa difokus atau dibaca screen reader; menu tertutup juga di-`inert`.
 - Aksesibilitas: `aria-expanded`, `aria-controls`, fokus dikelola saat buka/tutup, target sentuh minimal 44px, `prefers-reduced-motion` mematikan transisi.
 
 ### 8.4 Komponen & layout
@@ -254,7 +254,7 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 - Struktur semantik: `header`, `nav`, `main`, `section`, `footer`; heading berurutan.
 - Semua input punya `<label for>`; error terhubung via `aria-describedby`; invalid memakai `aria-invalid="true"`.
 - Area hasil memakai `aria-live="polite"`; error utama `role="alert"`.
-- Accordion FAQ dan menu mobile dapat dioperasikan keyboard (Enter/Space/Escape), dengan `aria-expanded`.
+- Accordion FAQ dan menu mobile dapat dioperasikan keyboard (Enter/Space/Escape), dengan `aria-expanded`. Saat menu mobile terbuka, konten di belakang overlay (`skip-link`, `header`, `main`, `footer`) di-`inert` dan focus trap tetap aktif.
 - Toggle tema memakai `role="switch"`, `aria-checked`, dan `aria-label`; dapat dioperasikan dengan Enter/Space. Menu mobile menutupi header termasuk toggle tema (`z-index` 80 vs 50).
 - Tombol brand pada kapsul compact menyesuaikan konteks: di desktop `aria-controls="primaryNav"` / label "Buka navigasi", di mobile `aria-controls="mobileMenu"` / label "Buka menu", dengan `aria-expanded` mengikuti state yang dikontrol.
 - Fokus keyboard terlihat jelas; state fokus tidak tertutup navbar fixed.

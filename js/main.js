@@ -12,6 +12,8 @@
     const collapseBtn = document.getElementById("collapseBtn");
     const menuBtn = document.getElementById("menuBtn");
     const menuClose = document.getElementById("menuClose");
+    const pageRegions = Array.from(document.body.children).filter((el) => el !== menu);
+    if (menu) menu.inert = true;
 
     const syncCompactA11y = () => {
       if (!compactTrigger) return;
@@ -46,6 +48,8 @@
       if (!menu) return;
       menu.classList.toggle("is-open", open);
       menu.setAttribute("aria-hidden", String(!open));
+      menu.inert = !open;
+      pageRegions.forEach((el) => { el.inert = open; });
       if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
       syncCompactA11y();
       document.body.classList.toggle("no-scroll", open);

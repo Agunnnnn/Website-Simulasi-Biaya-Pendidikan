@@ -29,6 +29,8 @@
   --on-deep: #f6f3ec;
   --on-deep-muted: #b7c3d9;
   --on-deep-accent: #f0c674;
+  --tab-primary-bg: #e0a43a;
+  --tab-primary-fg: #241c0f;
   --accent: #c47a12;
   --accent-ink: #8a5305;
   --accent-soft: #f6ead5;
@@ -339,36 +341,78 @@ html[data-theme="dark"] .brand-mark { border: 1px solid var(--line-strong); }
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: calc(10px + env(safe-area-inset-bottom));
   z-index: 60;
+  width: calc(100% - 24px);
+  max-width: 440px;
+  margin-inline: auto;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: 56px;
   gap: 2px;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  padding: 8px 6px;
   background: var(--surface);
-  border-top: 1px solid var(--line);
-  box-shadow: 0 -6px 20px rgba(28, 27, 24, .06);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(28, 27, 24, .16);
 }
 .mobile-tabbar a {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 3px;
-  min-height: 48px;
-  padding: 6px 2px;
-  border-radius: 10px;
+  justify-content: flex-end;
+  min-height: 56px;
+  padding: 0 2px 8px;
+  border-radius: 16px;
   font-size: 10.5px;
   font-weight: 600;
   line-height: 1.1;
   color: var(--muted);
-  transition: color .16s var(--ease), background-color .16s var(--ease);
+  white-space: nowrap;
+  transition: color .16s var(--ease);
 }
-.mobile-tabbar a svg { width: 20px; height: 20px; }
-.mobile-tabbar a[aria-current="page"] {
-  color: var(--accent-ink);
-  background: var(--accent-soft);
+.mobile-tabbar .tab-ico {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition:
+    top .22s var(--ease),
+    background-color .16s var(--ease),
+    border-color .16s var(--ease),
+    box-shadow .22s var(--ease),
+    color .16s var(--ease);
 }
-.mobile-tabbar a:active { transform: scale(.96); }
+.mobile-tabbar .tab-ico svg { width: 20px; height: 20px; }
+.mobile-tabbar a[aria-current="page"] { color: var(--accent-ink); }
+.mobile-tabbar a[aria-current="page"]:not(.tab-primary) .tab-ico {
+  top: -12px;
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 4px 12px rgba(28, 27, 24, .14);
+}
+.mobile-tabbar a.tab-primary { color: var(--ink-2); }
+.mobile-tabbar a.tab-primary .tab-ico {
+  top: -24px;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  background: var(--tab-primary-bg);
+  color: var(--tab-primary-fg);
+  box-shadow: 0 0 0 4px var(--surface), 0 6px 14px rgba(28, 27, 24, .18);
+}
+.mobile-tabbar a.tab-primary .tab-ico svg { width: 22px; height: 22px; }
+.mobile-tabbar a.tab-primary[aria-current="page"] { color: var(--accent-ink); }
+.mobile-tabbar a.tab-primary[aria-current="page"] .tab-ico {
+  box-shadow: 0 0 0 4px var(--surface), 0 6px 16px rgba(196, 122, 18, .32);
+}
+.mobile-tabbar a:active .tab-ico { transform: translateX(-50%) scale(.94); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -1522,19 +1566,33 @@ html.theme-switching *::after {
   .stat.is-total { grid-column: 1 / -1; }
 }
 @media (max-width: 820px) {
-  .site-header { inset: 10px 0 auto; }
+  .site-header { position: absolute; inset: 8px 0 auto; }
   .site-header .wrap { padding: 0 14px; }
-  .header-full { grid-template-columns: 1fr auto; width: calc(100vw - 28px); padding: 0 8px 0 12px; }
+  /* Header mobile ramping: hanya logo + dial tema, tanpa bar putih. */
+  .header-bar {
+    width: 100%;
+    height: 48px;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .site-header.is-scrolled .header-bar { border-color: transparent; box-shadow: none; }
+  .header-full { grid-template-columns: 1fr auto; width: 100%; padding: 0 2px; }
+  .brand-name small { display: none; }
   .nav-pill, .header-cta, .collapse-btn { display: none; }
   .mobile-tabbar { display: grid; }
-  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  /* Skeleton konten di bawah header & tab bar agar navigasi tetap terlihat saat pindah halaman. */
+  .page-loader { z-index: 45; }
+  .loader-nav { display: none; }
+  body { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 680px) {
   .wrap { width: min(100% - 32px, 1160px); }
   .site-header .wrap { padding: 0 12px; }
-  .header-full { width: calc(100vw - 24px); padding: 0 6px 0 10px; }
-  .hero { padding: 104px 0 48px; }
-  .page-hero { padding: 100px 0 24px; }
+  .hero { padding: 84px 0 48px; }
+  .page-hero { padding: 82px 0 24px; }
   .section { padding: 48px 0; }
   .section-first { padding-top: 20px; }
   .section-flush { padding-top: 0; }
@@ -1604,6 +1662,10 @@ html.theme-switching *::after {
   .rs-total { height: 84px; }
   .rs-stat { height: 64px; }
   .rs-panel { height: 220px; }
+}
+@media (max-width: 360px) {
+  .mobile-tabbar { width: calc(100% - 16px); padding-left: 4px; padding-right: 4px; gap: 0; }
+  .mobile-tabbar a { font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

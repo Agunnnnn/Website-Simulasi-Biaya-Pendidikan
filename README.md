@@ -12,9 +12,10 @@ Website statis untuk memperkirakan total biaya pendidikan sekolah maupun kuliah,
 - Target sentuh mobile ≥ 44px (navbar, bottom tab bar, tombol, tautan footer)
 - Cetak hasil (`window.print`) dengan tampilan khusus cetak
 - Riwayat simulasi di `localStorage` (maksimal 10 entri, bisa dimuat ulang ke form, dihapus satu per satu, atau dibersihkan semua)
-- Navbar mengambang yang saat halaman digulir mengecil menjadi kapsul dua tombol: logo untuk membuka navigasi (desktop) / kembali ke atas (mobile) dan dial tema; navigasi mobile berupa **bottom tab bar fixed** 5 tab yang mudah dijangkau jempol
+- Desktop: navbar mengambang yang saat halaman digulir mengecil menjadi kapsul dua tombol (logo untuk membuka navigasi + dial tema)
+- Mobile: header atas ramping hanya logo + dial tema yang ikut tergulir, dan **bottom dock melayang** dengan bubble ikon terangkat—tab aktif naik, tab **Simulasi di tengah** selalu memakai bubble amber sebagai fitur utama
 - Toggle tema **Siang / Malam** berupa dial putar di navbar (kanan, sebelum CTA di desktop), tetap tersedia di kapsul compact; mengikuti preferensi sistem, tersimpan di `localStorage`, dan pergantian tema dianimasikan dengan reveal lingkaran dari tombol tema (fallback crossfade)
-- Skeleton shimmer saat halaman dimuat dan saat menghitung simulasi (menyesuaikan tema terang/gelap), lalu hasil fade-in
+- Skeleton shimmer saat halaman dimuat dan saat menghitung simulasi (menyesuaikan tema terang/gelap), lalu hasil fade-in; berpindah tab lewat bottom dock di mobile menampilkan skeleton konten saja sementara header dan dock tetap terlihat
 - `prefers-reduced-motion` menonaktifkan skeleton dan animasi
 - Font self-host (Bricolage Grotesque & Plus Jakarta Sans), tanpa CDN
 

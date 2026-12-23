@@ -74,7 +74,7 @@ JOKI-02/
         └── plus-jakarta-sans-latin.woff2     # Body/UI (400–800)
 ```
 
-Semua halaman berbagi header mengambang (brand + navigasi 5 halaman + CTA), footer, dan tombol dial tema Siang/Malam yang sama. Halaman aktif ditandai (`aria-current="page"`). Brand sementara: **EduBiaya** dengan tagline "Simulasi biaya pendidikan". `preview/desain.html` hanya referensi desain dan tidak disertakan dalam folder final.
+Semua halaman berbagi header mengambang (brand + navigasi 5 halaman + dial tema + CTA), footer, dan pengelolaan tema yang sama. Halaman aktif ditandai (`aria-current="page"`). Brand sementara: **EduBiaya** dengan tagline "Simulasi biaya pendidikan". `preview/desain.html` hanya referensi desain dan tidak disertakan dalam folder final.
 
 ---
 
@@ -189,7 +189,7 @@ Contoh (untuk pengujian):
 
 ## 8. Desain, Responsif, & Aksesibilitas
 
-**Arah desain: "Buku catatan biaya pendidikan"** — hangat, terukur, dan tenang seperti lembar estimasi di atas kertas. Permukaan kertas krem, tinta gelap, aksen amber hemat, panel total biru tua, garis tipis, dan angka tabular. Detail khas: dial tema putar "Siang / Malam" di pojok kanan bawah.
+**Arah desain: "Buku catatan biaya pendidikan"** — hangat, terukur, dan tenang seperti lembar estimasi di atas kertas. Permukaan kertas krem, tinta gelap, aksen amber hemat, panel total biru tua, garis tipis, dan angka tabular. Detail khas: dial tema putar "Siang / Malam" yang menyatu di navbar dan tetap hadir di kapsul compact.
 
 ### 8.1 Token warna (CSS custom properties)
 
@@ -220,10 +220,10 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 
 ### 8.3 Navbar mengambang & dial tema (fitur khas)
 
-- **Di atas halaman (scrollY ≤ 110px):** bar mengambang di tengah atas, lebar **maks. 800px**, tinggi **56px**, sudut 14px. Isi: brand (logo mark SVG + nama + tagline), menu 5 link (item aktif berlatar `--ink`), dan CTA "Mulai Hitung". Posisi `fixed`.
-- **Saat scroll > 110px:** bar mengecil mulus menjadi **bulatan gelap 44×44px berisi ikon brand saja** di tengah atas. `aria-label="Buka navigasi"`.
-- **Klik bulatan (desktop > 820px):** bar melebar kembali menampilkan seluruh navigasi + tombol chevron untuk mengecilkan. Tertutup otomatis saat: klik chevron, klik di luar pill, tekan Escape, memilih link, halaman digulir lagi (kembali menjadi bulatan logo), atau scroll kembali ke atas.
-- **Mobile (≤ 820px):** tombol menu bulat di sisi kanan pill; saat compact, klik bulatan membuka **menu sheet layar penuh** berisi link bernomor besar (01–05) + CTA. Tutup via tombol X / Escape / pilih link.
+- **Di atas halaman (scrollY ≤ 110px):** bar mengambang di tengah atas, lebar **maks. 800px**, tinggi **56px**, sudut 14px. Isi: brand (logo mark SVG + nama + tagline), menu 5 link (item aktif berlatar `--ink`), **dial tema 44×44px** (di kanan, sebelum CTA di desktop / sebelum tombol menu di mobile), dan CTA "Mulai Hitung". Posisi `fixed`.
+- **Saat scroll > 110px:** bar mengecil mulus menjadi **kapsul gelap 92×44px berisi dua tombol**: ikon brand (`aria-label="Buka navigasi"`) dan dial tema. Tema tetap dapat diganti kapan pun tanpa tombol mengambang di luar navbar.
+- **Klik tombol brand (desktop > 820px):** bar melebar kembali menampilkan seluruh navigasi + dial tema + tombol chevron untuk mengecilkan. Tertutup otomatis saat: klik chevron, klik di luar bar, tekan Escape, memilih link, halaman digulir lagi (kembali ke kapsul), atau scroll kembali ke atas.
+- **Mobile (≤ 820px):** tombol menu 44px di sisi kanan bar; saat compact, tombol brand pada kapsul membuka **menu sheet layar penuh** berisi link bernomor besar (01–05) + CTA, sedangkan tombol kanan kapsul mengganti tema. Menu ditutup via tombol X / Escape / pilih link.
 - Aksesibilitas: `aria-expanded`, `aria-controls`, fokus dikelola saat buka/tutup, target sentuh minimal 44px, `prefers-reduced-motion` mematikan transisi.
 
 ### 8.4 Komponen & layout
@@ -245,7 +245,7 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 ### 8.6 Responsif
 
 - Mobile-first; breakpoint utama **820px** (nav mobile), **980px** (hero & grid hasil), dan **680px** (form, langkah, tabel).
-- Form 1 kolom di mobile, 2 kolom di desktop. Tabel rincian dapat digulir horizontal di layar sempit. Tombol tema menyusut menjadi dial bulat 52px di mobile.
+- Form 1 kolom di mobile, 2 kolom di desktop. Tabel rincian dapat digulir horizontal di layar sempit. Di mobile, dial tema duduk di navbar sebelum tombol menu dan ikut masuk ke kapsul compact.
 - Diuji pada lebar 360px, 390px, 768px, dan 1440px di kedua tema tanpa overflow horizontal yang tidak disengaja.
 
 ### 8.7 Aksesibilitas
@@ -254,14 +254,15 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 - Semua input punya `<label for>`; error terhubung via `aria-describedby`; invalid memakai `aria-invalid="true"`.
 - Area hasil memakai `aria-live="polite"`; error utama `role="alert"`.
 - Accordion FAQ dan menu mobile dapat dioperasikan keyboard (Enter/Space/Escape), dengan `aria-expanded`.
-- Toggle tema memakai `role="switch"`, `aria-checked`, dan `aria-label`; dapat dioperasikan dengan Enter/Space. Menu mobile berada di atas tombol tema (`z-index`).
+- Toggle tema memakai `role="switch"`, `aria-checked`, dan `aria-label`; dapat dioperasikan dengan Enter/Space. Menu mobile menutupi header termasuk toggle tema (`z-index` 80 vs 50).
+- Tombol brand pada kapsul compact menyesuaikan konteks: di desktop `aria-controls="primaryNav"` / label "Buka navigasi", di mobile `aria-controls="mobileMenu"` / label "Buka menu", dengan `aria-expanded` mengikuti state yang dikontrol.
 - Fokus keyboard terlihat jelas; state fokus tidak tertutup navbar fixed.
 
 ### 8.8 Tema terang / gelap
 
 - `js/theme.js` dimuat sinkron di `<head>` agar tema tersimpan atau preferensi sistem (`prefers-color-scheme`) diterapkan sebelum render tanpa kilatan.
-- Pilihan pengguna disimpan di `localStorage` dengan kunci `edubiaya:tema` (`light` / `dark`); jika penyimpanan diblokir, tema tetap berganti untuk sesi berjalan.
-- Toggle berupa dial putar di pojok kanan bawah dengan teks "Siang" / "Malam"; panah dial berputar 180° dan ikon matahari/bulan berganti.
+- Pilihan pengguna disimpan di `localStorage` dengan kunci `edubiaya:tema` (`light` / `dark`); jika penyimpanan diblokir, tema tetap berganti untuk sesi berjalan dan pilihan manual itu tidak ditimpa perubahan preferensi sistem.
+- Toggle berupa dial putar di navbar (kanan, sebelum CTA/menu) dan versi kembarnya di kapsul compact; keduanya disinkronkan. Panah dial berputar 180° dan ikon matahari/bulan berganti.
 - Saat mencetak, token dipaksa ke palet terang dan seluruh chrome (navbar, toggle, footer, form, riwayat) disembunyikan.
 
 ---
@@ -281,7 +282,7 @@ Kontras teks utama, muted, aksen, dan panel total dicek ≥ 4.5:1 di kedua tema.
 11. Riwayat tersimpan di `localStorage`, maksimal 10, dapat dihapus satu per satu dan bersihkan semua; tetap ada setelah halaman di-refresh.
 12. Tampilan rapi dan dapat digunakan pada lebar 360px, 768px, dan 1280px tanpa overflow horizontal yang tidak disengaja.
 13. Tidak ada library/framework/CDN eksternal — website berfungsi penuh secara offline.
-14. Navbar floating pill berfungsi sesuai 8.3: penuh di atas halaman, mengecil jadi bulatan icon saat scroll > 110px, melebar saat diklik, dapat dikecilkan lagi (chevron / klik luar / Escape / pilih link / scroll lagi), dan di mobile membuka menu sheet layar penuh.
+14. Navbar mengambang berfungsi sesuai 8.3: penuh di atas halaman, mengecil jadi kapsul 92×44px berisi tombol brand dan dial tema saat scroll > 110px, melebar saat tombol brand diklik, dapat dikecilkan lagi (chevron / klik luar / Escape / pilih link / scroll lagi), dan di mobile tombol brand membuka menu sheet layar penuh sementara dial tema tetap berfungsi.
 15. Font Bricolage Grotesque & Plus Jakarta Sans dimuat dari `assets/fonts/*.woff2` (tanpa request ke Google Fonts).
 16. Palet dan token warna mengikuti 8.1 — tanpa gradient hue, glow, atau blob.
 17. Toggle Siang/Malam berfungsi di kelima halaman, mengikuti preferensi sistem bila belum dipilih, tersimpan setelah refresh, dan hasil cetak tetap terang di kedua tema.

@@ -27,6 +27,18 @@
     return Number.isNaN(date.getTime()) ? "—" : dateFormatter.format(date);
   };
   const jenjangLabel = (value) => (value === "kuliah" ? "Kuliah" : "Sekolah");
+  const isLoadableEntry = (entry) => {
+    const n = entry.inputs || {};
+    const intIn = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+    return (entry.jenjang === "sekolah" || entry.jenjang === "kuliah") &&
+      entry.nama.trim().length >= 2 && entry.nama.trim().length <= 50 &&
+      intIn(n.pendaftaran, 0, 1000000000) &&
+      intIn(n.spp, 1, 1000000000) &&
+      intIn(n.biayaSemester, 0, 1000000000) &&
+      intIn(n.durasi, 1, 8) &&
+      Number.isFinite(n.kenaikan) && n.kenaikan >= 0 && n.kenaikan <= 100 &&
+      Math.abs(n.kenaikan * 10 - Math.round(n.kenaikan * 10)) <= 1e-9;
+  };
 
   const fields = {
     nama: form.elements.nama,
@@ -378,7 +390,35 @@
         if (writeHistory(next)) renderHistory(next);
       });
 
-      right.append(total, deleteBtn);
+      right.append(total);
+
+      if (isLoadableEntry(entry)) {
+        const loadBtn = document.createElement("button");
+        loadBtn.type = "button";
+        loadBtn.className = "btn btn-ghost history-load";
+        loadBtn.textContent = "Muat";
+        loadBtn.setAttribute("aria-label", `Muat riwayat ${entry.nama}`);
+        loadBtn.addEventListener("click", () => {
+          if (fields.nama) fields.nama.value = entry.nama.trim();
+          form.querySelectorAll('input[name="jenjang"]').forEach((radio) => {
+            radio.checked = radio.value === entry.jenjang;
+          });
+          ["pendaftaran", "spp", "biayaSemester", "durasi", "kenaikan"].forEach((key) => {
+            if (fields[key]) fields[key].value = String(entry.inputs[key]);
+          });
+          Object.keys(fields).forEach((name) => setFieldError(name, ""));
+          if (summary) summary.hidden = true;
+          if (summaryList) summaryList.replaceChildren();
+          updateSppLabel();
+          resultSection.hidden = true;
+          const formSection = document.getElementById("formSection") || form;
+          formSection.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+          if (fields.nama) fields.nama.focus({ preventScroll: true });
+        });
+        right.append(loadBtn);
+      }
+
+      right.append(deleteBtn);
       item.append(info, right);
       historyList.appendChild(item);
     });

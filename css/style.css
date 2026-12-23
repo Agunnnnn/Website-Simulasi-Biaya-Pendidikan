@@ -1157,6 +1157,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   transition: border-color .16s var(--ease), color .16s var(--ease), background-color .16s var(--ease);
 }
 .icon-btn:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+.history-load { padding: 10px 14px; }
 .icon-btn svg { width: 15px; height: 15px; }
 .history-empty {
   margin: 0;
